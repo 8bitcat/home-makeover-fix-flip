@@ -1,4 +1,14 @@
 .vscode/
 node_modules/
 dist/
-*.ipa
+build/
+www/
+*.log
+.tmp-*
+ios/App/build/
+.secrets/
+spel/bilder/
+tools/ljud/__pycache__/
+
+tools/ljud/ut/
+tools/out/

@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#8a6a4a"><script src="js/kit.js"></script><script type="module">
+const v = new URLSearchParams(location.search).get('v') || 'mobler';
+if(v === 'mobler'){ const { FINNS, mobel } = await import('./js/mobler.js'), { STILID } = await import('./js/stilar.js'); const c = document.createElement('canvas'), n = FINNS.length, KOL = 11; c.width = KOL * 100; const st = (new URLSearchParams(location.search).get('s') || 'enkel').split(','); c.height = Math.ceil(n / KOL) * 70 * st.length; const g = c.getContext('2d'); g.fillStyle = '#d8b888'; g.fillRect(0, 0, c.width, c.height);
+  st.forEach((s, q) => FINNS.forEach((f, i) => { const m = mobel(f, s); g.drawImage(m, (i % KOL) * 100 + 50 - (m.width >> 1), (Math.floor(i / KOL) + q * Math.ceil(n / KOL)) * 70 + 68 - m.height); })); c.style.cssText = `width:${c.width * 2}px;image-rendering:pixelated;display:block`; document.body.append(c); }
+else { const m = await import('./js/' + v + '.js'); const c = await m.ark(new URLSearchParams(location.search)); c.style.cssText = `width:${c.width * (+(new URLSearchParams(location.search).get('z') || 2))}px;image-rendering:pixelated;display:block`; document.body.append(c); }
+window.klar = 1;</script>
