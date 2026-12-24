@@ -20,13 +20,12 @@ export const h = (n, f) => { try { st8()?.h(n, f); } catch { /* ok */ } };
 // Produkterna skapas i App Store Connect med asc/asc-iap.mjs (id io.eightbitcat.homemakeover.<nyckel>).
 // once = engångsköp (går att återställa), annars förbrukningsköp. usd = reservpris innan App Store svarat.
 export const PRODUKTER = {
-  allt: { usd: '$24.99', kr: 249, once: true, ikon: 'sjo', namn: ['The Whole Spa', 'Allt i spa'], text: ['VIP receptionist, luxury furniture, 5,000 diamonds and double coins forever.', 'VIP-receptionist, lyxmöbler, 5 000 diamanter och dubbla mynt för alltid.'], marke: ['Everything', 'Allt'] },
-  startpaket: { usd: '$2.99', kr: 29, once: true, ikon: 'gava', namn: ['Starter Pack', 'Startpaket'], text: ['500 diamonds, a golden palm and double coins for 2 hours.', '500 diamanter, en guldpalm och dubbla mynt i 2 timmar.'], marke: ['Only once', 'Bara en gång'] },
-  tema: { usd: '$1.99', kr: 19, ikon: 'ros', namn: ['Theme Pack', 'Temapaket'], text: ['All three theme decorations, theme hats for your guests and 300 diamonds.', 'Temats tre dekorationer, temahattar till kunderna och 300 diamanter.'] },
-  receptionist: { usd: '$4.99', kr: 49, once: true, ikon: 'vip', namn: ['VIP Receptionist', 'VIP-receptionist'], text: ['Checks in every guest at once. The till holds 12 hours.', 'Checkar in alla kunder direkt. Kassan rymmer 12 timmar.'] },
-  lyx: { usd: '$5.99', kr: 59, once: true, ikon: 'lyx', namn: ['Luxury Furniture', 'Lyxmöbler'], text: ['Marble, golden mirrors and 20% more pay in every room.', 'Marmor, guldspeglar och 20 % mer betalt i alla rum.'] },
-  kista: { usd: '$9.99', kr: 99, ikon: 'dia', namn: ['Diamond Chest', 'Diamantkista'], text: ['3,000 diamonds.', '3 000 diamanter.'], marke: ['Best value', 'Bäst värde'] },
-  pase: { usd: '$0.99', kr: 10, ikon: 'dia', namn: ['Diamond Pouch', 'Diamantpåse'], text: ['200 diamonds.', '200 diamanter.'] },
+  allt: { usd: '$24.99', kr: 249, once: true, ikon: 'kista', namn: ['The Whole Workshop', 'Hela verkstaden'], text: ['All 7 styles, Pro Tools and lots of coins.', 'Alla 7 stilar, Proffsverktyg och massor av mynt.'], marke: ['Everything', 'Allt'] },
+  startpaket: { usd: '$2.99', kr: 29, once: true, ikon: 'guldkvast', namn: ['Starter Pack', 'Startpaket'], text: ['Golden broom, Retro and coins.', 'Guldkvast, Retro och mynt.'], marke: ['Only once', 'Bara en gång'] },
+  stilpaket: { usd: '$3.99', kr: 39, once: true, ikon: 'stilar', namn: ['Style Pack', 'Stilpaket'], text: ['Nordic, Country and Coastal.', 'Nordisk, Lantlig och Kust.'] },
+  proffs: { usd: '$5.99', kr: 59, once: true, ikon: 'lada', namn: ['Pro Tools', 'Proffsverktyg'], text: ['Repairs take half the time, forever.', 'Reparationer går på halva tiden, för alltid.'] },
+  kista: { usd: '$9.99', kr: 99, ikon: 'kista', namn: ['Coin Chest', 'Myntkista'], text: ['Enough for a big house or a new style.', 'Räcker till ett stort hus eller en ny stil.'], marke: ['Best value', 'Bäst värde'] },
+  pase: { usd: '$0.99', kr: 10, ikon: 'pase', namn: ['Coin Pouch', 'Myntpåse'], text: ['Enough for a tool or two.', 'Räcker till ett par verktyg.'] },
 };
 const PFX = BUNDLE + '.';
 const TESTKOP = Q.has('testkop');
@@ -104,7 +103,7 @@ export function gladtOgonblick(varfor, speldagar){
   try { localStorage.setItem(RK, JSON.stringify(s)); } catch { /* ok */ }
   return !!ok;
 }
-// en gåva till en kompis: 120 = tio minuters inkomst hos mottagaren
+// en gåva till en kompis: servern minns den tills mottagaren öppnar spelet
 export const skickaGava = (kod) => vanner.gava(kod);
 export function betygKnapp(){ try { st8()?.betyg('knapp'); } catch { /* ok */ } oppna(`https://apps.apple.com/app/id${APP_STORE_ID}?action=write-review`); }
 
@@ -142,33 +141,32 @@ export function oppnaSpel(a){ try { st8()?.flerSpel(String(a.namn || a.id).toLow
 export async function delaBild(c){ try { const b = await new Promise((r) => c.toBlob(r, 'image/png')), f = new File([b], 'home-makeover.png', { type: 'image/png' }); if(navigator.canShare?.({ files: [f] })){ await navigator.share({ files: [f] }); return 'delad'; } } catch(e){ if(e?.name === 'AbortError') return 'avbruten'; } return dela(); }
 export function dela(){
   const kod = vanner.kod();
-  const text = L(['Come and see my salon! Build your own in Home Makeover: Fix & Flip.', 'Kom och titta på min salong! Bygg en egen i Home Makeover: Fix & Flip.']) + (kod ? ' ' + L(['My friend code: {0}', 'Min kompiskod: {0}'], kod) : '');
+  const text = L(['I fix up old houses in Home Makeover: Fix & Flip. Come and help me!', 'Jag rustar upp gamla hus i Home Makeover: Fix & Flip. Kom och hjälp mig!']) + (kod ? ' ' + L(['My friend code: {0}', 'Min kompiskod: {0}'], kod) : '');
   if(window.flerspel8) return window.flerspel8.dela({ id: APP_STORE_ID, titel: 'Home Makeover: Fix & Flip', text });
   return Promise.resolve('avbruten');
 }
 
 // ---------- notiser ----------
-// Lokala, schemalagda när appen går i bakgrunden: kassan är full, rummet är klart att invigas, dagens gåva och en
-// påminnelse efter 3 och 7 dagar. Högst 2 per dag, aldrig 21–08, inget efter 14 dagar. Push-koden skickas till vår server.
+// Lokala, schemalagda när appen går i bakgrunden: högsta budet, dagens gåva och en påminnelse efter 3 och 7 dagar.
+// Högst 2 per dag, aldrig 21–08, inget efter 14 dagar. Push-koden skickas till vår server.
 const NK = 'homemakeover.notis';
 const TESTN = Q.has('testnotis');
 const LN = () => plug('LocalNotifications') || (TESTN ? { checkPermissions: async () => ({ display: 'prompt' }), requestPermissions: async () => ({ display: 'granted' }) } : null);
 const PN = () => plug('PushNotifications');
 const N = (() => { try { return { fragad: false, token: '', ...JSON.parse(localStorage.getItem(NK) || '{}') }; } catch { return { fragad: false, token: '' }; } })();
 const sparaN = () => { try { localStorage.setItem(NK, JSON.stringify(N)); } catch { /* ok */ } };
-const IDS = { kassa: 601, bygge: 602, gava: 603, tre: 604, sju: 605 };
+const IDS = { bud: 601, bygge: 602, gava: 603, tre: 604, sju: 605 };
 const tillat = (ms) => { const d = new Date(ms); if(d.getHours() >= 21){ d.setDate(d.getDate() + 1); d.setHours(9, 0, 0, 0); } else if(d.getHours() < 8) d.setHours(9, 0, 0, 0); return d.getTime(); };
 const kl = (dagar, t, m = 0) => { const d = new Date(); d.setDate(d.getDate() + dagar); d.setHours(t, m, 0, 0); return d.getTime(); };
 let lage = () => ({});
-// lage() → { kassaFull: ms|null, kassaSumma: text, bygge: { t, namn } | null }
+// lage() → { bud: { t, summa, namn } | null, bygge: true om ett hus är påbörjat }
 export function notisPlan(t = Date.now()){
-  const s = lage(), ut = [];
-  if(s.bygge && s.bygge.t > t + 60e3) ut.push({ id: IDS.bygge, prio: 0, t: s.bygge.t, body: L(['{0} is ready for its grand opening!', '{0} är klart att invigas!'], s.bygge.namn) });
-  if(s.kassaFull && s.kassaFull > t + 30 * 60e3) ut.push({ id: IDS.kassa, prio: 1, t: s.kassaFull, body: L(['The till is full – {0} coins are waiting in the salon.', 'Kassan är full – {0} mynt väntar i salongen.'], s.kassaSumma || '') });
-  ut.push({ id: IDS.gava, prio: 2, t: kl(1, 12, 5), body: L(['Today\'s gift is waiting at the reception desk.', 'Dagens gåva väntar vid receptionen.']) });
-  const server = !!(N.token && !N.av);
-  if(!server) ut.push({ id: IDS.tre, prio: 2, t: kl(3, 17, 30), body: L(['Your guests are asking for you. The mirror is polished!', 'Kunderna frågar efter dig. Spegeln är putsad!']) });
-  if(!server) ut.push({ id: IDS.sju, prio: 2, t: kl(7, 17, 30), body: L(['A whole week! Come and see how everyone\'s hair has grown.', 'En hel vecka! Kom och se hur allas hår har vuxit.']) });
+  const s = lage(), ut = [], server = !!(N.token && !N.av);
+  if(s.bud && s.bud.t > t + 60e3) ut.push({ id: IDS.bud, prio: 0, t: s.bud.t, body: L(['{0} bids {1} coins – the highest bid is in!', '{0} bjuder {1} mynt – högsta budet är inne!'], s.bud.namn, s.bud.summa) });
+  if(s.bygge) ut.push({ id: IDS.bygge, prio: 1, t: kl(1, 18), body: L(['Your house is half finished. The paint is ready!', 'Ditt hus är halvfärdigt. Färgen är omrörd!']) });
+  ut.push({ id: IDS.gava, prio: 2, t: kl(1, 12, 5), body: L(['Today\'s gift and a new house find are waiting.', 'Dagens gåva och ett nytt husfynd väntar.']) });
+  if(!server) ut.push({ id: IDS.tre, prio: 2, t: kl(3, 17, 30), body: L(['Someone is looking for a house in town. Do you have one?', 'Någon letar hus i stan. Har du ett?']) });
+  if(!server) ut.push({ id: IDS.sju, prio: 2, t: kl(7, 17, 30), body: L(['A whole week! The spiders have moved back in.', 'En hel vecka! Spindlarna har flyttat in igen.']) });
   for(const n of ut){ n.t = tillat(n.t); n.title = 'Home Makeover'; }
   const perDag = new Map(), beh = [];
   for(const n of ut.sort((a, b) => a.prio - b.prio)){ const d = new Date(n.t).toDateString(), c = perDag.get(d) || 0; if(c < 2){ perDag.set(d, c + 1); beh.push(n); } }
@@ -183,8 +181,8 @@ async function schemalagg(){
 }
 let serverInfo = () => ({});
 // «jag är här» till makeover.8bitcat.io: språk, pushkod (null = notiser av), nivå och svit. Servern skickar
-// kom tillbaka-push efter 3/7/14 dagar och «din kompis driver sin salong just nu» till kompisarna. Kastar aldrig.
-// Dagens resultat: stjarnor = nöjda kunder i dag (0–99, höjs under dagen), rang = salongens nivå.
+// kom tillbaka-push efter 3/7/14 dagar och «din kompis renoverar just nu» till kompisarna. Kastar aldrig.
+// Dagens resultat: stjarnor = sålda hus (0–99), rang = spelarens nivå.
 let senastDag = '';
 export function tillServern(){
   try {
