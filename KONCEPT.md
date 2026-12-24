@@ -86,7 +86,58 @@ Spelet är gratis och tjänar pengar på möbelstilar, verktyg som gör jobbet s
 Första erbjudandet: Startpaketet visas tidigast i pass 3, efter första sålda huset. Inga annonser och ingen spårning: alla hus och stilar går att nå med mynt från sålda hus, köpen ger bara fler val och fart.
 
 ## Balansplan
-Saknas i konceptet. Skriv den här före första kodraden enligt C:\GamesProjects\balansagenten\NYTT-SPEL.md steg 1 (räkna fram siffrorna).
+Alla siffror står i `spel/js/balans.js` och är framräknade så här. Spelaren i räkningen spelar tre pass om sju minuter varje dag och köper inget.
+
+- **Tempot:** ett rum tar 1–3 min att göra klart. Ett hus har 2–4 rum, alltså 3–10 min. Ett sålt hus ger ungefär tre gånger det man lade ut.
+- **Mynten:** 86 % kommer från sålda hus, 9 % från skräp och gömda saker, 5 % från uppdrag och gåvor.
+- **Nivåerna** bygger på rykte, alltså stjärnor gånger rum. Ryktet går inte att köpa. Därför sätter det farten, även för den som betalar.
+
+| Mål | Så är det räknat |
+|---|---|
+| Första belöningen | 12–14 s: första skräpet ger mynt |
+| Första uppgraderingen | 4,6 min: kvasten för 70 mynt |
+| Tid mellan köpen | nio av tio inom 72 s. Färg, möbler och hus räknas som köp |
+| Något nytt | varje dag i 14 dagar, se listan i Funktionsplanen |
+| Allt upplåst | dag 25–26 |
+| Bortavaro | buden växer från 82 till 100 % av husets värde, 0,1 gånger det man tjänar genom att spela |
+| Den som köper | högst 1,2 gånger fortare: dag 23 med Allt |
+| Väntan | högsta budet tar 60 s, 10 min, 45 min, 2 h och 6 h. Under tiden: nästa hus, dagens husfynd, uppdrag, verktyg och hyllan |
+| Hoppa över väntan | finns inte. Man kan alltid sälja direkt för ett lägre bud |
+| Erbjudanden | högst ett per pass, räknat över alla sorter |
+
+## Köpplan
+| Köp | Ger | Svarar på | Visas när | Gratisvägen |
+|---|---|---|---|---|
+| Startpaket 29 kr | guldkvast, retrostilen, 5 000 mynt | man har sålt sitt första hus och vill ha mer fart | en gång, från pass 3, i 72 h | retro köps för 9 000 mynt, kvasten uppgraderas i verktygsboden |
+| Stilpaket 39 kr | Nordisk, Lantlig och Kust | köparen önskar en stil man saknar | i stilens ruta | 900, 3 200 och 24 000 mynt |
+| Proffsverktyg 59 kr | halverade reparationer | många skador i stora hus | i verktygsboden | hammaren uppgraderas i fem steg |
+| Myntpåse 10 kr | 5 000 mynt | det fattas lite | när mynten inte räcker | några sålda hus |
+| Myntkista 99 kr | 60 000 mynt | nästa hus eller stil är för dyr | när mynten inte räcker, och i butiken | sålda hus |
+| Allt 249 kr | alla stilar, proffsverktyg, 100 000 mynt | man vill ha allt på en gång | överst i butiken | allt ovan |
+
+Myntpåsen fanns inte i konceptet. Den är tillagd så att det finns ett litet köp när bara lite fattas.
+
+## Funktionsplan
+Dagen gäller för en vanlig spelare som inte köper något. Varje dag finns också ett nytt husfynd med en egen historia och en minnessak, i 14 dagar.
+
+| Dag | Nytt |
+|---|---|
+| 1 | sjöboden, torpet, tre köpare, verktygsboden, nordisk stil, uppdrag |
+| 2 | radhuset, skylten, det egna huset med första rummet |
+| 3 | stadsvåningen, lantlig stil, ny köpare |
+| 4 | retrostilen, ny köpare |
+| 5 | andra egna rummet, ny köpare |
+| 6 | ny köpare, nytt husfynd |
+| 7 | villan, kuststilen, stora gåvan |
+| 8 | tredje egna rummet, ny köpare |
+| 9 | ny köpare, nytt husfynd |
+| 10 | nivå 9, ny köpare |
+| 11 | ny köpare, nytt husfynd |
+| 12 | botanisk stil, ny köpare |
+| 13 | fjärde egna rummet, ny köpare |
+| 14 | herrgården, sista minnessaken och den fulla hyllan |
+
+**Dag 21 och framåt:** kunglig stil, fyren, det egna husets sista tre rum, alla verktyg till steg fem, mästarstjärnor efter nivå 12, drömsaken hos varje köpare och gåvor till kompisar.
 
 ## Stil
 Grafikstil: **pixel** – Pixel får högst summa (17 mot 13 och 12): den sticker ut helt mot topp 10, som domineras av glansiga renderade rum, och den är snabbast att bygga när spelet behöver hundratals möbler, tapeter och skadade varianter. Varm, mysig pixelgrafik passar fantasin om en kuststad och lockar även dem som tröttnat på match-3-renoveringarnas likriktade utseende. (pixelstilen: C:\Users\palss\.claude\rules\pixelstil.md)

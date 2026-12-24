@@ -1,12 +1,13 @@
 // Menyernas byggstenar: knappar, skrivplattan (alla rutor), kön, beskeden och belöningarna som flyger till sin räknare.
-import { L } from './i18n.js';
+import { L, LANG } from './i18n.js';
 import { ikon, url } from './ikon.js';
 import { ljud } from './ljud.js';
 export const $ = (s, r = document) => r.querySelector(s);
 export function el(t, k, ...b){ const e = document.createElement(t); if(k) e.className = k; for(const x of b.flat(9)) if(x != null && x !== false && x !== '') e.append(x); return e; }
 export function img(c, k, z = 2){ const i = new Image(); i.src = url(c, k); i.width = c.width * z; i.height = c.height * z; i.alt = ''; i.draggable = false; return i; }
 export const ik = (k) => img(ikon(k), 'ik' + k);
-export const F = (n) => { n = Math.floor(n || 0); if(n < 1e5) return String(n).replace(/\B(?=(\d{3})+$)/g, '\u00a0'); for(const [g, s] of [[1e9, 'B'], [1e6, 'M'], [1e3, 'k']]) if(n >= g){ const v = n / g; return (v < 100 ? Math.floor(v * 10) / 10 : Math.floor(v)) + s; } };
+const TUSEN = { en: ',', ms: ',', de: '.', es: '.', it: '.', pt: '.', nl: '.', da: '.', tr: '.', id: '.' }[LANG] || '\u00a0', KOMMA = LANG === 'en' || LANG === 'ms' ? '.' : ',';
+export const F = (n) => { n = Math.floor(n || 0); if(n < 1e5) return String(n).replace(/\B(?=(\d{3})+$)/g, TUSEN); for(const [g, s] of [[1e9, 'B'], [1e6, 'M'], [1e3, 'k']]) if(n >= g){ const v = n / g; return (v < 100 ? String(Math.floor(v * 10) / 10).replace('.', KOMMA) : Math.floor(v)) + s; } };
 export const tid = (s) => { s = Math.max(0, Math.ceil(s)); return s < 60 ? s + '\u00a0s' : s < 3600 ? Math.ceil(s / 60) + '\u00a0min' : Math.floor(s / 3600) + '\u00a0h' + (s % 3600 >= 60 ? '\u00a0' + Math.floor(s % 3600 / 60) + '\u00a0min' : ''); };
 export const stapel = (a, b, k = '') => { const i = el('i'), s = el('span', 'stapel ' + k, i); i.style.width = Math.max(0, Math.min(100, a / b * 100)) + '%'; return s; };
 export const pris = (n) => el('span', 'pr', ik('mynt'), F(n));

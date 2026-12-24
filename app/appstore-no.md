@@ -48,7 +48,7 @@ Spillet er gratis å spille, uten reklame. Kjøp er valgfrie. Alle hus, verktøy
 
 **Keywords**
 ```
-oppussing,interiør,møbler,rom,koselig,piksel,renovere,bygge,design,bolig,hytte,dekorere,rydde,eiendom
+oppussing,interiør,møbler,rom,koselig,piksel,renovere,bygge,design,bolig,hytte,dekorere,eiendom
 ```
 
 **Support URL**

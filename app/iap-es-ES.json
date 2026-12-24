@@ -1,0 +1,26 @@
+{
+ "pase": [
+  "Bolsa de monedas",
+  "5000 monedas para herramientas y muebles"
+ ],
+ "startpaket": [
+  "Pack inicial",
+  "Escoba dorada, estilo Retro y 5000 monedas"
+ ],
+ "stilpaket": [
+  "Pack de estilos",
+  "Los estilos Nórdico, Rústico y Costero"
+ ],
+ "proffs": [
+  "Herramientas pro",
+  "Reparaciones en la mitad de tiempo, siempre"
+ ],
+ "kista": [
+  "Cofre de monedas",
+  "60 000 monedas para casas y estilos"
+ ],
+ "allt": [
+  "El taller completo",
+  "7 estilos, Herramientas pro y 100 000 monedas"
+ ]
+}
