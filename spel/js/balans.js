@@ -18,7 +18,7 @@ export const HUS = {
 };
 export const HUSID = Object.keys(HUS);
 // rykte som krävs för varje nivå (1–12). Rykte = stjärnor × rum, +2 för drömsaken, +3 för dagens husfynd
-export const NIVAKRAV = [0, 6, 20, 46, 88, 148, 228, 330, 465, 640, 850, 1100];
+export const NIVAKRAV = [0, 6, 20, 46, 88, 148, 228, 335, 490, 700, 970, 1320];
 export const DROMRYKTE = 2, FYNDRYKTE = 3;
 // försäljningen: andel av värdet per stjärna, bonusar, och buden som växer tills köparen bjuder högst
 export const STJARNA = [0, .55, .78, 1], DROM = .12, STILBONUS = .1, STILANDEL = .5;

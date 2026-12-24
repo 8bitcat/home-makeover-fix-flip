@@ -75,14 +75,16 @@ export const skada = (t) => { const d = SKAD[t]; return d && bild('sd' + t, d[0]
 export const lagad = (t) => bild('lg' + (t === 'golv' || t === 'slipa' ? 'g' : 'v'), 44, 18, (P) => { if(t === 'golv' || t === 'slipa'){ P.rect(1, 5, 42, 8, 0xe0b078); P.rect(1, 5, 42, 1, 0xf8d4a0); P.rect(1, 12, 42, 1, 0xa47444); for(const x of [4, 38]) for(const y of [7, 10]) P.px(x, y, 0xffffff); } else { P.ellips(22, 9, 17, 6, 0xf4ead4); P.ellips(20, 8, 12, 4, 0xfff8ec); } });
 // dammet: en ruta är 4×4 bildpunkter
 export const DR = 4, DB = RB / DR, DH = RH / DR;
-export const dammPx = (x, y) => { const n = hash(x >> 1, y >> 1, 21); return n > .82 ? 0xd4c4ac : n > .4 ? 0xb0a08c : 0x968674; };
-export const dammTat = (x, y, v) => bayer(x, y) < (v >= 2 ? .92 : v >= 1 ? .7 : 0) + (hash(x >> 3, y >> 3, 4) - .5) * .3;
+// lugna tussar på en slät hinna: ljusa ovansidor, en mörkare kant under, och hinnan släpper igenom rummet
+const mjuk = (x, y, r, k) => { const X = Math.floor(x / r), Y = Math.floor(y / r), u = x / r - X, v = y / r - Y, a = hash(X, Y, k), b = hash(X + 1, Y, k), c = hash(X, Y + 1, k), d = hash(X + 1, Y + 1, k), p = u * u * (3 - 2 * u), q = v * v * (3 - 2 * v); return a + (b - a) * p + (c - a) * q + (a - b - c + d) * p * q; };
+const tuss = (x, y) => mjuk(x, y * 1.6, 13, 21) * .7 + mjuk(x, y * 1.6, 5, 22) * .3;
+export const dammPx = (x, y, v) => { const n = tuss(x, y), g = v >= 2 ? .5 : .6; if(n > g) return n > g + .1 ? 'rgba(222,208,182,.92)' : 'rgba(198,180,152,.9)'; if(tuss(x, y - 2) > g) return 'rgba(126,108,88,.75)'; return v >= 2 ? 'rgba(168,150,126,.66)' : 'rgba(176,158,132,.46)'; };
 // ---------- hela rummet som en färdig bild (albumet, före och efter, prylen i kortet) ----------
 export const PLATS = { stor: [51, 126], sida: [147, 126], vagg: [51, 0], fram: [96, 188] };
 export function ritaRum(g, x, y, r, mobel, { fore = false } = {}){
   g.drawImage(ram(), x - RAM, y - RAM); const t = !fore && r.tapet != null ? r.tapet : fore ? 'g' + r.gt : 'puts', go = !fore && r.golv != null ? r.golv : 'gammal';
   g.drawImage(vagg(t), x, y); g.drawImage(golv(go), x, y + VH); g.drawImage(fonster(!fore, !fore), x + FON.x - 2, y + FON.y - 1);
-  if(fore){ g.drawImage(nat(0), x, y); g.drawImage(nat(1), x + RB - 34, y); [[28, 130, 1], [66, 160, 0], [120, 140, 4], [146, 176, 6], [94, 184, 2], [40, 186, 3]].forEach(([a, b, i]) => g.drawImage(skrap(i), x + a - 12, y + b - 18)); g.drawImage(skada('spricka'), x + 18, y + 18); for(let j = 0; j < RH; j++) for(let i = 0; i < RB; i++) if(hash(i >> 4, j >> 3, 8) > .55 && dammTat(i, j, 1) && bayer(i + 1, j) < .5){ g.fillStyle = window.ARK.css(dammPx(i, j)); g.fillRect(x + i, y + j, 1, 1); } return; }
+  if(fore){ g.drawImage(nat(0), x, y); g.drawImage(nat(1), x + RB - 34, y); [[28, 130, 1], [66, 160, 0], [120, 140, 4], [146, 176, 6], [94, 184, 2], [40, 186, 3]].forEach(([a, b, i]) => g.drawImage(skrap(i), x + a - 12, y + b - 18)); g.drawImage(skada('spricka'), x + 18, y + 18); for(let j = 0; j < RH; j++) for(let i = 0; i < RB; i++){ g.fillStyle = dammPx(i, j, 1); g.fillRect(x + i, y + j, 1, 1); } return; }
   const m = r.mob, S = (p) => m[p] && stallBild(g, x, y, p, mobel(m[p][0], m[p][1]), m[p][0]), under = m.fram?.[0] === 'matta'; S('vagg'); if(under) S('fram'); S('stor'); S('sida'); if(!under) S('fram');
 }
 // var en möbel står: [x, y] för bildens övre vänstra hörn
