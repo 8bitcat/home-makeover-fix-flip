@@ -7,7 +7,8 @@
 # Har stegets logg stått still i 15 min och grafikkortet är under 5 %: vårt eget steg stoppas och körs om.
 # (ACE-Step och Stable Audio körs här direkt i Python, inte genom ComfyUI, så vakten tittar på loggen och kortet.)
 set -u
-MT=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)   # tools/ljud i repot (ut/ ignoreras av git)
+unset MSYS_NO_PATHCONV MSYS2_ARG_CONV_EXCL   # annars får python.exe /c/... som sökväg (WinError 267)
+MT=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -W)   # tools/ljud i repot (ut/ ignoreras av git)
 AI=/d/GamesProjects/ai-ljud
 cd $AI
 export SANTA_LAS_I_SKRIPTET=1 PYTHONIOENCODING=utf-8 SANTA_MAX_GB=${SANTA_MAX_GB:-8} SANTA_MUSIK_VRAM=${SANTA_MUSIK_VRAM:-6.0}   # skrivbordet tar ~5,7 GB; Windows lånar RAM vid behov
