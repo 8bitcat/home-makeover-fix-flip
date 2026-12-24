@@ -92,7 +92,7 @@ export class Firma {
   // hur mycket kortare reparationerna är: 0 = full längd, 1 = halva
   latt(){ return Math.min(1, this.S.verktyg.hammare * .1 + (this.S.agt.proffs ? .5 : 0)); }
   // ---------- dagen: gåva, uppdrag, husfynd ----------
-  nyDag(dag, igar){ const S = this.S; if(S.dag === dag) return false; const forra = S.dag; S.svit = forra === igar ? S.svit + 1 : forra && S.frys > 0 ? (S.frys--, S.svit + 1) : 1; if(S.svit % 7 === 0) S.frys = 1; S.dag = dag; S.dagar++;
+  nyDag(dag, igar){ const S = this.S; if(S.dag === dag) return false; S.svit++; S.dag = dag; S.dagar++;
     const n = (S.dagar - 1) % B.FYND.antal, kvar = FYNDEN.map((_, i) => i).filter((i) => !S.skatter.includes(i)); if(S.fynd == null || S.skatter.includes(S.fynd) || S.fyndTaget) S.fynd = kvar.length ? kvar[0] : n; S.fyndTaget = 0;
     S.uppdrag = { dag, l: blanda(['skrap', 'laga', 'riv', 'rum', 'stj', 'salj']).slice(0, 3).map((k, i) => ({ k, n: 0, mal: { skrap: 20, laga: 4, riv: 8, rum: 4, stj: 5, salj: 2 }[k], b: i, tagen: 0 })) }; this.sand('nydag', S.dagar); return true; }
   rakna(k, n = 1){ for(const u of this.S.uppdrag.l) if(u.k === k && u.n < u.mal){ u.n = Math.min(u.mal, u.n + n); if(u.n >= u.mal) this.sand('uppdragklart', u); } }

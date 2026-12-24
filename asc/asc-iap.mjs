@@ -16,7 +16,7 @@ const HAR = path.dirname(fileURLToPath(import.meta.url)), STORE = path.join(HAR,
 const ISS = '08e19ca3-bbeb-4a09-8096-06f1e3eb6e4b', KID = '94H7H2CY53', APP = '6851409504';   // Home Makeover: Fix & Flip
 const KEYFILE = 'C:/Users/palss/Downloads/AuthKey_94H7H2CY53.p8';
 const BILD = path.join(STORE, 'iap', 'granskning.jpg');   // butiken i spelet, iPhone 1242×2208 (spelsessionen tar den)
-const REVIEW = 'Open the game and tap the bag icon at the top right. All purchases are listed there with their prices and are delivered at once; diamonds are shown at the top of the screen. Diamond Pouch and Diamond Chest are consumable. Starter Pack, VIP Receptionist, Luxury Furniture and The Whole Spa are non-consumable and come back with "Restore purchases" at the bottom of the same sheet. The Whole Spa is listed from level 4. The Starter Pack is offered for 72 hours from the third session, after level 2. No loot boxes, no ads, no account.';
+const REVIEW = 'Open the game, play or skip the guide and tap Shop at the top right of the map. All purchases are listed there with their prices and are delivered at once; coins are shown at the top of the screen. Coin Pouch and Coin Chest are consumable. Starter Pack, Style Pack, Pro Tools and The Whole Workshop are non-consumable and come back with "Restore purchases" at the bottom of the same sheet. The Starter Pack is offered for 72 hours from the third session, after the first sale. No loot boxes, no ads, no account.';
 const key = fs.readFileSync(KEYFILE, 'utf8');
 const b64 = (o) => Buffer.from(typeof o === 'string' ? o : JSON.stringify(o)).toString('base64url');
 function jwt() {

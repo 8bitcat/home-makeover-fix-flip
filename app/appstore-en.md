@@ -69,7 +69,7 @@ Home Makeover: Fix & Flip is a single-player renovation game in pixel art, made 
 2. How to test: no account and no login. Start the app and follow the guide (about three minutes, it can be skipped). Tap the boathouse, drag to clean the room, tap the broken spot to repair it, choose wallpaper, floor and furniture, then sell the house.
 3. Bids: a house for sale gets higher bids over time. It can be sold at any moment, waiting is never required.
 4. In-app purchases: tap Shop at the top right of the map (it appears after the guide). All purchases are listed there. The Starter Pack is offered from the third session after the first sale, for 72 hours. Restore purchases is at the bottom of the same sheet and in the menu. There are no loot boxes and no ads.
-5. External services: our own server homemakeover.8bitcat.io (optional friend codes, gifts and push notifications), stats.8bitcat.io (our own anonymous game statistics) and appar.8bitcat.io (the list of our other games). No third-party SDK, no tracking, no AI features.
+5. External services: our own server makeover.8bitcat.io (optional friend codes, gifts and push notifications), stats.8bitcat.io (our own anonymous game statistics) and appar.8bitcat.io (the list of our other games). No third-party SDK, no tracking, no AI features.
 6. The game is the same in all regions. It is not in a regulated industry and contains no third-party material.
 
 Notifications are optional: the game asks with its own prompt after the second sale, and they can be turned off under Menu.

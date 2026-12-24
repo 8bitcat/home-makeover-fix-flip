@@ -22,6 +22,7 @@
 // hördes av. Hemligheter: APNS_KEY (Apples .p8), TEST_NYCKEL. Variabler: TEAM_ID, APNS_KEY_ID, TOPIC.
 import { DurableObject } from 'cloudflare:workers';
 
+import PUSH from './texter.js';
 const APP_ID = '6851409504'; // App Store-id (Apple ID för Home Makeover: Fix & Flip i ASC)
 const APPSTORE = `https://apps.apple.com/app/id${APP_ID}`;
 const TILLATNA = new Set(['capacitor://localhost', 'https://makeover.8bitcat.io']);
@@ -53,65 +54,16 @@ function sprakRen(v) {
 }
 // klasserna som /lana och /tack godtar (kvar från skalet, används inte av Home Makeover 1.0)
 const KLASSER = ['knight', 'witch', 'thief', 'archer', 'priest', 'smith'];
-const plPl = (k, a, b, c) => (k === 1 ? a : k % 10 >= 2 && k % 10 <= 4 && (k % 100 < 12 || k % 100 > 14) ? b : c);
 
 const TITEL = 'Home Makeover';
-const TEXT = {
-  // kompispush («din kompis driver sin salong nu»): {namn} har haft {k} kunder i dag
-  van: {
-    en: (n, k) => `${n} is running their salon right now and has treated ${k} ${k === 1 ? 'guest' : 'guests'} today. Your guests are waiting!`,
-    sv: (n, k) => `${n} driver sin salong just nu och har tagit emot ${k} ${k === 1 ? 'kund' : 'kunder'} i dag. Dina kunder väntar!`,
-    de: (n, k) => `${n} ist gerade im eigenen Salon und hat heute ${k} ${k === 1 ? 'Gast' : 'Gäste'} verwöhnt. Deine Gäste warten!`,
-    fr: (n, k) => `${n} s'occupe de son salon en ce moment et a reçu ${k} ${k === 1 ? 'client' : 'clients'} aujourd'hui. Tes clients t'attendent !`,
-    es: (n, k) => `${n} está en su salón ahora mismo y hoy ha atendido a ${k} ${k === 1 ? 'cliente' : 'clientes'}. ¡Tus clientes te esperan!`,
-    it: (n, k) => `${n} è nel suo salone proprio ora e oggi ha servito ${k} ${k === 1 ? 'cliente' : 'clienti'}. I tuoi clienti ti aspettano!`,
-    pt: (n, k) => `${n} está cuidando do salão agora e atendeu ${k} ${k === 1 ? 'cliente' : 'clientes'} hoje. Seus clientes estão esperando!`,
-    nl: (n, k) => `${n} is nu in de salon en heeft vandaag ${k} ${k === 1 ? 'gast' : 'gasten'} verwend. Jouw gasten wachten!`,
-    da: (n, k) => `${n} driver sin salon lige nu og har haft ${k} ${k === 1 ? 'kunde' : 'kunder'} i dag. Dine kunder venter!`,
-    nb: (n, k) => `${n} driver salongen sin akkurat nå og har hatt ${k} ${k === 1 ? 'kunde' : 'kunder'} i dag. Kundene dine venter!`,
-    fi: (n, k) => `${n} on nyt salongissaan ja on palvellut tänään ${k} ${k === 1 ? 'asiakkaan' : 'asiakasta'}. Asiakkaasi odottavat!`,
-    pl: (n, k) => `${n} prowadzi teraz swój salon i ma dziś ${k} ${plPl(k, 'klienta', 'klientów', 'klientów')}. Twoi klienci czekają!`,
-    tr: (n, k) => `${n} şu anda salonunda ve bugün ${k} müşteri ağırladı. Müşterilerin seni bekliyor!`,
-    id: (n, k) => `${n} sedang mengurus salonnya dan hari ini sudah melayani ${k} pelanggan. Pelangganmu menunggu!`,
-    ms: (n, k) => `${n} sedang menguruskan salunnya dan hari ini telah melayan ${k} pelanggan. Pelanggan anda sedang menanti!`,
-  },
-  // gåvopush (/tack): {namn} skickade en gåva. Mottagarens salong räknar om den till tio minuters inkomst.
-  tack: {
-    en: (n) => `${n} sent you a gift. Open it at your salon!`,
-    sv: (n) => `${n} skickade en gåva till dig. Öppna den i salongen!`,
-    de: (n) => `${n} hat dir ein Geschenk geschickt. Öffne es im Salon!`,
-    fr: (n) => `${n} t'a envoyé un cadeau. Ouvre-le au salon !`,
-    es: (n) => `${n} te ha enviado un regalo. ¡Ábrelo en tu salón!`,
-    it: (n) => `${n} ti ha inviato un regalo. Aprilo nel tuo salone!`,
-    pt: (n) => `${n} enviou um presente para você. Abra no seu salão!`,
-    nl: (n) => `${n} heeft je een cadeau gestuurd. Open het in je salon!`,
-    da: (n) => `${n} har sendt dig en gave. Åbn den i salonen!`,
-    nb: (n) => `${n} har sendt deg en gave. Åpne den i salongen!`,
-    fi: (n) => `${n} lähetti sinulle lahjan. Avaa se salongissa!`,
-    pl: (n) => `Gracz ${n} przesyła ci prezent. Otwórz go w salonie!`,
-    tr: (n) => `${n} sana bir hediye gönderdi. Salonunda aç!`,
-    id: (n) => `${n} mengirimimu hadiah. Buka di salonmu!`,
-    ms: (n) => `${n} menghantar hadiah kepada anda. Buka di salun!`,
-  },
-  // kom tillbaka (efter 3, 7 och 14 dagar utan spel)
-  tillbaka: {
-    en: () => "The till is full and your guests are waiting. Come back to your salon!",
-    sv: () => "Kassan är full och kunderna väntar. Kom tillbaka till din salong!",
-    de: () => "Die Kasse ist voll und deine Gäste warten. Komm zurück in deinen Salon!",
-    fr: () => "La caisse est pleine et tes clients t'attendent. Reviens dans ton salon !",
-    es: () => "La caja está llena y tus clientes te esperan. ¡Vuelve a tu salón!",
-    it: () => "La cassa è piena e i tuoi clienti ti aspettano. Torna nel tuo salone!",
-    pt: () => "O caixa está cheio e seus clientes estão esperando. Volte para o seu salão!",
-    nl: () => "De kassa zit vol en je gasten wachten. Kom terug naar je salon!",
-    da: () => "Kassen er fuld, og dine kunder venter. Kom tilbage til din salon!",
-    nb: () => "Kassen er full, og kundene dine venter. Kom tilbake til salongen din!",
-    fi: () => "Kassa on täynnä ja asiakkaasi odottavat. Tule takaisin salonkiisi!",
-    pl: () => "Kasa jest pełna, a klienci czekają. Wróć do swojego salonu!",
-    tr: () => "Kasa dolu ve müşterilerin bekliyor. Salonuna geri dön!",
-    id: () => "Kasirnya penuh dan pelangganmu menunggu. Ayo kembali ke salonmu!",
-    ms: () => "Mesin tunai sudah penuh dan pelanggan anda sedang menanti. Kembalilah ke salun anda!",
-  },
-};
+// texterna kommer ur app/push-<språk>.json (node tools/push-texter.mjs): {n} = kompisens namn, {k} = sålda hus
+const fyll = (s, n, k) => s.replace('{n}', n).replace('{k}', k);
+const TEXT = { van: {}, tack: {}, tillbaka: {} };
+for (const [s, t] of Object.entries(PUSH)) {
+  TEXT.van[s] = (n, k) => fyll(t.van, n, k);
+  TEXT.tack[s] = (n) => fyll(t.tack, n);
+  TEXT.tillbaka[s] = () => t.tillbaka;
+}
 // Spelets händelse: Home Makeover 1.0 har ingen. Standardsvaret är därför id 'none' med datum långt fram, så att
 // en klient som jämför datum aldrig ser den som aktiv. En händelse slås på utan appbygge med Worker-variablerna
 // HANDELSE_ID/HANDELSE_START/HANDELSE_END.

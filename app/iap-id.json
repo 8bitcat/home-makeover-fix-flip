@@ -1,0 +1,26 @@
+{
+ "pase": [
+  "Kantong Koin",
+  "5.000 koin untuk alat dan perabot"
+ ],
+ "startpaket": [
+  "Paket Pemula",
+  "Sapu emas, gaya Retro, dan 5.000 koin"
+ ],
+ "stilpaket": [
+  "Paket Gaya",
+  "Gaya Nordik, Pedesaan, dan Pesisir"
+ ],
+ "proffs": [
+  "Alat Pro",
+  "Perbaikan separuh waktu, selamanya"
+ ],
+ "kista": [
+  "Peti Koin",
+  "60.000 koin untuk rumah dan gaya"
+ ],
+ "allt": [
+  "Seluruh Bengkel",
+  "Semua 7 gaya, Alat Pro, dan 100.000 koin"
+ ]
+}

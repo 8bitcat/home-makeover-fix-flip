@@ -1,0 +1,26 @@
+{
+ "pase": [
+  "Myntpung",
+  "5 000 mynter til verktøy og møbler"
+ ],
+ "startpaket": [
+  "Startpakke",
+  "Gullkost, stilen Retro og 5 000 mynter"
+ ],
+ "stilpaket": [
+  "Stilpakke",
+  "Stilene Nordisk, Landlig og Kyst"
+ ],
+ "proffs": [
+  "Proffverktøy",
+  "Reparasjoner på halve tiden, for alltid"
+ ],
+ "kista": [
+  "Myntkiste",
+  "60 000 mynter til hus og stiler"
+ ],
+ "allt": [
+  "Hele verkstedet",
+  "Alle 7 stiler, Proffverktøy, 100 000 mynter"
+ ]
+}

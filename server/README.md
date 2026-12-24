@@ -1,12 +1,11 @@
 # Home Makeover: Fix & Flip – servern
 
-`https://makeover.8bitcat.io` · Cloudflare Worker `cinema` + en
+`https://makeover.8bitcat.io` · Cloudflare Worker `makeover` + en
 SQLite-Durable Object (`Hub`). Ingen cron (`crons = []`): kom tillbaka-pushen körs av hubbens **larm** varje timme.
 Gratisnivån, ingen kostnad. Koden: [src/index.js](src/index.js). Kopierad från Dawnkeep Heroes server
 (`D:\GamesProjects\heroes-tycoon\server`) 2026-12-20; klientens förlaga är `heroes-tycoon/js/vanner.js` och `js/notify.js`.
 
-Servern gör tre saker: kompisar via sexsiffrig kod, dagens resultat (hur många biljetter kompisen sålt i dag, så att
-kompisar kan jämföra) och push (kompispush «din kompis driver sin bio nu» och kom tillbaka-push). Inget konto, ingen
+Servern gör tre saker: kompisar via sexsiffrig kod, dagens resultat (antal sålda hus) och push (kompispush «din kompis renoverar nu» och kom tillbaka-push). Inget konto, ingen
 inloggning, inga namn som spelaren skriver själv. `/lana`, `/tack` och `/tack/hamta` finns kvar från skalet och
 fungerar, men Home Makeover 1.0 behöver dem inte (klientskalet vanner.js anropar dem bara om spelet ber om det).
 
@@ -76,7 +75,7 @@ Titel «Home Makeover», texten på mottagarens språk (15 språk, se `TEXT` i k
 `{ djup: 'dagens' | 'tack', typ: 'van' | 'tack' | 'tillbaka' }`. **Tysta timmar 21–08** i mottagarens tid
 (spelens notisregel).
 
-- **Kompispush, «din kompis driver sin bio nu»** (vid `/dag`, typ `van`): när en kompis säljer sin första biljett för dagen,
+- **Kompispush, «din kompis renoverar nu»** (vid `/dag`, typ `van`): när en kompis säljer sin första biljett för dagen,
   till kompisar som har pushkod och inte själva har spelat i dag. «{namn} is running their cinema right now and has sold
   {n} tickets today. Your audience is waiting!» / «{namn} driver sin bio just nu och har sålt {n} biljetter i dag. Din publik väntar!». Högst en
   per mottagare och dag (mottagarens datum), aldrig 21–08 i mottagarens tid.
