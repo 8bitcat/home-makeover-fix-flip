@@ -1,0 +1,12 @@
+// De sju möbelstilarna: tyg, trä, metall, accent, mönster, ben och överkant. Varje ramp går från ljus till mörk (Drömgårdens palett).
+const { PAL } = window.ARK;
+export const STIL = {
+  enkel:    { tyg: [0xf2dca0, 0xe0be7e, 0xc09a5c, 0x8e6c40], tra: [0xe8b878, 0xc98e52, 0xa46a3a, 0x7c4a2a], met: PAL.sten, acc: PAL.rod, mon: '', ben: 'rak', topp: 'rak' },
+  skandi:   { tyg: [0xfff8ec, 0xe6e4d8, 0xbcc4ba, 0x8a9690], tra: [0xfff0d0, 0xf0d8a8, 0xd0b07c, 0xa08054], met: [0xf0f0e8, 0xc8ccc8, 0x949c9c, 0x646c70], acc: [0xb8e0d0, 0x84bca8, 0x5a9482, 0x3c6a5e], mon: 'streck', ben: 'smal', topp: 'rak' },
+  lantlig:  { tyg: [0xff9a84, 0xe06858, 0xb84440, 0x842c34], tra: [0xf6c880, 0xdc9c54, 0xb4743a, 0x845026], met: [0xffd0a0, 0xe0945c, 0xb0643a, 0x784024], acc: [0xfff8ec, 0xf0e4cc, 0xd8c8ac, 0xa89880], mon: 'rutig', ben: 'svarv', topp: 'bage' },
+  retro:    { tyg: [0xffc070, 0xf09438, 0xc46c24, 0x8a481c], tra: [0xd09860, 0xa86c3c, 0x804a28, 0x58301c], met: PAL.gul, acc: [0x9ce0d4, 0x4cb8ac, 0x2c8a84, 0x1c605e], mon: 'prick', ben: 'sned', topp: 'rund' },
+  kust:     { tyg: [0xe4f4ff, 0xa8cce8, 0x5a90c0, 0x3a6490], tra: [0xfff8ec, 0xe8e4d8, 0xc4c0b4, 0x948e84], met: [0xe8d8b0, 0xc8ac78, 0x9c8054, 0x6c583c], acc: PAL.bla, mon: 'rand', ben: 'rak', topp: 'vag' },
+  botanisk: { tyg: [0xb8e08c, 0x82b85c, 0x588c44, 0x3a6434], tra: [0xf0d090, 0xd4a860, 0xa87c3e, 0x785428], met: [0xf0c8a0, 0xcc9468, 0x9c6444, 0x6c4430], acc: [0xffc8d8, 0xf08cac, 0xc45c84, 0x8a3c60], mon: 'blad', ben: 'sned', topp: 'bage' },
+  kunglig:  { tyg: [0xc89cec, 0x9058c4, 0x683a98, 0x46266c], tra: [0xa8684c, 0x7c4434, 0x582c28, 0x3a1c1e], met: PAL.gul, acc: PAL.gul, mon: 'lilja', ben: 'svarv', topp: 'krona' },
+};
+export const STILID = Object.keys(STIL);

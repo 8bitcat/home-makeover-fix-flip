@@ -2,13 +2,13 @@
 	"appId": "io.eightbitcat.homemakeover",
 	"appName": "Home Makeover",
 	"webDir": "www",
-	"backgroundColor": "#7cc4a4",
+	"backgroundColor": "#86c04a",
 	"ios": {
 		"contentInset": "never",
 		"scrollEnabled": false,
 		"allowsLinkPreview": false,
 		"preferredContentMode": "mobile",
-		"backgroundColor": "#7cc4a4"
+		"backgroundColor": "#86c04a"
 	},
 	"plugins": {
 		"CapacitorUpdater": {
@@ -29,7 +29,7 @@
 			]
 		},
 		"LocalNotifications": {
-			"iconColor": "#e88a9a"
+			"iconColor": "#e8604c"
 		}
 	},
 	"packageClassList": [

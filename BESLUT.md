@@ -36,4 +36,26 @@ I BALANS: Home Makeover: Fix & Flip – 17 av 20 mål klaras (mätt 2026-12-24 0
 Första belöningen 12 s, första uppgraderingen 4,6 min, nytt alla 14 dagar, allt upplåst dag 25, köparen högst 1,1 gånger fortare.
 
 ## Kontroll före inskick
-@@TABELL@@
+Kört 2026-12-24 med `node tools/testa.cjs` (riktiga tryck, 390×844, 430×932 och 375×667, 59 punkters notch och 34 punkters hemlinje avdragna)
+och med Safaris motor (`WEBKIT=1`).
+
+| Regel | Resultat |
+|---|---|
+| 1c, K14, K15 guiden: riktiga knappar, nedtonat, fel tryck skakar, hoppa över, öppna igen, fortsätter efter omstart | ✓ 39 prov i tre storlekar |
+| K1 minst 44 punkter, K2 inom säkra ytan, inget bakom något annat | ✓ mätt i alla menyer på 15 språk |
+| K3 text under ikoner, K4 texten får plats | ✓ mätt på 15 språk, 0 fel |
+| K5 inget skymmer, K6 långa listor tonas ut, K7 stäng | ✓ sett på bild |
+| K8 paus | ✓ menyn stannar spelet och allt sparas direkt. Ingen klocka går i spelet |
+| K9 en ruta i taget, högst en öppnas själv | ✓ |
+| K10 nästa mål med siffror, K11 låst säger varför och pekar på lösningen, K12 nytt används direkt | ✓ |
+| K13 första passet | ✓ skräpet ligger klart direkt, första mynten inom 12 s, inga kriser, «Spola fram» vid visningen |
+| K16–K20 övergångar, mynt som flyger, firande, figurer som går, skak vid fel | ✓ filmat och granskat |
+| K21 händelser i statistiken | ✓ kollat i proven |
+| K22–K23 köp vid brist högst en gång per pass, aldrig i guiden, inga erbjudanden i pass 1, startpaket från pass 3 | ✓ |
+| K24 alla köp och «Återställ köp» syns utan att rulla på 390×844 | ✓ mätt på 15 språk |
+| K25 prickar, K26 egen notisfråga och betygsfråga vid glada tillfällen | ✓ |
+| K27 rubrik på alla butiksbilder, den första visar före och efter | ✓ 90 bilder |
+| Köp: varje vara provköpt, avbrutet köp, fel, återställning | ✓ 15 + 9 prov (`kop`, `appstore`) mot en låtsad App Store. Riktigt provköp görs i TestFlight |
+| Likhet mot våra andra spel (4.3a), gränsen är 30 % | ✓ högst 27 % |
+| Prisord i metadata, tredjepartsmaterial, extern hårdvara, ATT | ✓ inget |
+| Servern: kompisar, gåvor, notiser, Apples nyckel | ✓ servertestet godkänt |
