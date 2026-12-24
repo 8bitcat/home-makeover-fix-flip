@@ -1,0 +1,38 @@
+{
+  "music": {
+    "stad": "music/stad.m4a",
+    "jobb": "music/jobb.m4a"
+  },
+  "sfx": {
+    "sopa": "sfx/sopa.m4a",
+    "skrap": "sfx/skrap.m4a",
+    "riv": "sfx/riv.m4a",
+    "nat": "sfx/nat.m4a",
+    "hammare": "sfx/hammare.m4a",
+    "spackel": "sfx/spackel.m4a",
+    "glas": "sfx/glas.m4a",
+    "ror": "sfx/ror.m4a",
+    "vatten": "sfx/vatten.m4a",
+    "el": "sfx/el.m4a",
+    "kakel": "sfx/kakel.m4a",
+    "slip": "sfx/slip.m4a",
+    "rulla": "sfx/rulla.m4a",
+    "stall": "sfx/stall.m4a",
+    "duns": "sfx/duns.m4a",
+    "dorr": "sfx/dorr.m4a",
+    "skylt": "sfx/skylt.m4a",
+    "oppna": "sfx/oppna.m4a",
+    "stang": "sfx/stang.m4a",
+    "klick": "sfx/klick.m4a",
+    "fel": "sfx/fel.m4a",
+    "pling": "sfx/pling.m4a",
+    "klart": "sfx/klart.m4a",
+    "stjarna": "sfx/stjarna.m4a",
+    "mynt": "sfx/mynt.m4a",
+    "kassa": "sfx/kassa.m4a",
+    "kop": "sfx/kop.m4a",
+    "gava": "sfx/gava.m4a",
+    "niva": "sfx/niva.m4a",
+    "fanfar": "sfx/fanfar.m4a"
+  }
+}

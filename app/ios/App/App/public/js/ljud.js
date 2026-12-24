@@ -33,13 +33,14 @@ const SYNT = { sopa: [900, 500, .09, 'sine'], skrap: [260, 120, .12, 'square'], 
   kakel: [700, 420, .06, 'square'], slip: [1200, 800, .07, 'sawtooth'], rulla: [340, 520, .22, 'sine'], stall: [240, 150, .1, 'square'], duns: [170, 90, .1, 'sine'], dorr: [500, 760, .2, 'triangle'], skylt: [260, 130, .12, 'square'], oppna: [520, 780, .07, 'triangle'], stang: [700, 420, .06, 'triangle'], klick: [600, 600, .03, 'square'],
   fel: [300, 180, .16, 'square'], pling: [1568, 1568, .3, 'triangle'], klart: [784, 1175, .25, 'triangle'], stjarna: [1047, 1568, .3, 'triangle'], mynt: [1200, 1800, .08, 'square'], kassa: [900, 1500, .14, 'square'], kop: [880, 1320, .12, 'triangle'], gava: [660, 1320, .25, 'triangle'], niva: [523, 1047, .5, 'triangle'], fanfar: [660, 1320, .5, 'triangle'] };
 const SAMMA = { golv: 'stall', tapet: 'rulla' };
+const LYFT = { vatten: 1.8, mynt: 1.4, kassa: 1.4 }; // tysta filer: hörs annars dåligt över musiken
 let sistLjud = {};
 export function ljud(namn){
   namn = SAMMA[namn] || namn;
   if(!AC || !INST.effekter) return;
   const nu = AC.currentTime; if(sistLjud[namn] && nu - sistLjud[namn] < 0.04) return; sistLjud[namn] = nu;
   const b = buffert('sfx', namn);
-  if(b){ const s = AC.createBufferSource(); s.buffer = b; s.playbackRate.value = 0.94 + Math.random() * 0.12; s.connect(effektGain); s.start(); return; }
+  if(b){ const s = AC.createBufferSource(); s.buffer = b; s.playbackRate.value = 0.94 + Math.random() * 0.12; if(LYFT[namn]){ const g = AC.createGain(); g.gain.value = LYFT[namn]; s.connect(g); g.connect(effektGain); } else s.connect(effektGain); s.start(); return; }
   const S = SYNT[namn]; if(!S) return;
   const o = AC.createOscillator(), g = AC.createGain(); o.connect(g); g.connect(effektGain);
   o.type = S[3]; o.frequency.setValueAtTime(S[0], nu); o.frequency.exponentialRampToValueAtTime(S[1], nu + S[2]);
