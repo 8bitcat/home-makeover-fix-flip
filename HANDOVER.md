@@ -5,7 +5,12 @@ integritet, support och senare version.json). Server: Cloudflare Worker `makeove
 Koncept, balansplan, köpplan och funktionsplan: `KONCEPT.md`. Alla val och K1–K27-kontrollen: `BESLUT.md`.
 
 ## Läget nu
-@@LAGE@@
+**24 dec 2026: 1.0 bygge 2 är VALID i TestFlight och skickas in till App Review (släpps direkt efter godkännande).**
+- Hela spelet är omritat i Drömgården-stilen med Opus 5.6. Före och efter: https://kingensdator.taildec823.ts.net/rapport/home-makeover-fix-flip-omritning/
+- Bygge 1 (05:16) saknar köpskyddet och det egna ljudsystemet. Använd det inte.
+- Butiksbilderna, köpens granskningsbild och appikonen byttes till den nya grafiken 24 dec. Spelet har inget Game Center.
+- Självuppdateringen är förberedd (`node tools/slapp.mjs 1.0.1 "…"`), men får köras först när 1.0 är ute. `version.json` skapas av första släppet.
+- Ett riktigt köp i TestFlight är inte gjort. Köpen är provade mot en låtsad App Store (köpkollen 6 av 6).
 
 ## Så här gör man
 - **Bygga:** `node D:/GamesProjects/kontrolltorn/app/jobb/jobb.mjs ny --ko bygg …`, sedan `kor <jobb> -- wsl.exe -d Ubuntu -- bash
@@ -19,6 +24,9 @@ Koncept, balansplan, köpplan och funktionsplan: `KONCEPT.md`. Alla val och K1�
   `node tools/i18n-koll.mjs <språk>` (0 fel). Servernotiserna: `app/push-<språk>.json`, sedan `node tools/push-texter.mjs` och `bash tools/server-deploy.sh`.
 - **Butiksbilder:** `node tools/storebilder.cjs alla` (eller `iap`), sedan `node asc/asc-app.mjs bilder --om`.
 - **Likhetskoll före varje inskick:** `python D:/GamesProjects/mobilfabriken/ios-linux/likhetskoll.py spel <det andra spelets spel>`.
+
+- **Före- och efterbilder:** `node tools/omritning.cjs efter [scen,scen]`, sedan `python tools/tornsida.py`. **Ljudet:** `node tools/ljudprov.cjs`.
+- **Rita:** `yta.js` (`slipa`, `mjuk`, `plankor`) ger ljuskant, skugga och ådring. Prova delar med `node tools/ark.cjs "v=mobler" ut.png b h`.
 
 ## Fällor
 - **Redigera `spel/`, aldrig `app/www/`**, som är byggets kopia.

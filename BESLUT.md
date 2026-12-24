@@ -59,3 +59,13 @@ och med Safaris motor (`WEBKIT=1`).
 | Likhet mot våra andra spel (4.3a), gränsen är 30 % | ✓ högst 27 % |
 | Prisord i metadata, tredjepartsmaterial, extern hårdvara, ATT | ✓ inget |
 | Servern: kompisar, gåvor, notiser, Apples nyckel | ✓ servertestet godkänt |
+
+## Omritningen (24 dec 2026, Opus 5.6)
+- Allt är omritat före 1.0: kartan, rummen, 43 möbler i sju stilar, figurerna, reparationerna, ikonerna, menyramarna, appikonen, startbilden och butiksbilderna. Tornsidan har 50 par.
+- Köpskyddet (`kopskydd.js`) är med från början, och pluginet sparar sena köp tills spelet lyssnar.
+- Likheten mot Salon, Pet Shop och Director Life blev 31–32 % med köpskyddet (gränsen är 30 %). Ljudsystemet och språkvalet skrevs därför om som egen kod. Nu högst 28 %.
+- Ljuden är gjorda med lokal AI. Alla 32 filer avkodas och spelas, men ingen har lyssnat på dem. Vatten, mynt och kassa är höjda.
+- Prov efter omritningen: guide, hoppa över, köp, köpskydd, spela, menyer på 15 språk, Safaris motor, servern. 0 fel. Balansen: I BALANS, 17 av 20 mål, 3 är inte aktuella.
+
+## Inskicket
+@@INSKICK@@
