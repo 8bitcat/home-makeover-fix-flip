@@ -101,7 +101,7 @@ export const lagad = (t) => bild('lg' + (t === 'golv' || t === 'slipa' ? 'g' : '
 export const DR = 4, DB = RB / DR, DH = RH / DR;
 // damm som lagt sig i låga drivor: höjden ger ljus ovansida och mörkare läsida, och den tunna hinnan släpper igenom rummet
 const driva = (x, y) => mjuk(x, y * 1.9, 26, 21) * .62 + mjuk(x, y * 1.9, 9, 22) * .28 + mjuk(x, y * 1.9, 4, 23) * .1;
-export const dammPx = (x, y, v) => { const n = driva(x, y), g = v >= 2 ? .47 : .56; if(n > g){ const l = n - driva(x + 1, y + 2), k = n - g; return k < .025 ? 'rgba(134,116,98,.72)' : l > .018 ? 'rgba(216,204,184,.93)' : l < -.016 ? 'rgba(170,153,132,.93)' : hash(x, y, 24) > .985 ? 'rgba(228,218,200,.93)' : 'rgba(194,179,156,.93)'; } return hash(x, y, 25) > .95 ? 'rgba(206,192,168,.8)' : v >= 2 ? 'rgba(158,141,120,.68)' : 'rgba(168,151,128,.46)'; };
+export const dammPx = (x, y, v) => { const n = driva(x, y), g = v >= 2 ? .47 : .56; if(n > g){ const l = n - driva(x + 1, y + 2), k = n - g; return k < .025 ? 'rgba(134,116,98,.72)' : l > .018 ? 'rgba(216,204,184,.93)' : l < -.016 ? 'rgba(170,153,132,.93)' : hash(x, y, 24) > .985 ? 'rgba(228,218,200,.93)' : 'rgba(194,179,156,.93)'; } return hash(x, y, 25) > .985 ? 'rgba(206,192,168,.8)' : v >= 2 ? 'rgba(158,141,120,.68)' : 'rgba(168,151,128,.46)'; };
 // ---------- hela rummet som en färdig bild (albumet, före och efter, prylen i kortet) ----------
 export const PLATS = { stor: [51, 126], sida: [147, 126], vagg: [51, 0], fram: [96, 188] };
 export function ritaRum(g, x, y, r, mobel, { fore = false } = {}){
