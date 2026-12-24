@@ -13,12 +13,11 @@ fi
 KONTROLL=$(grep "^FEL:" tools/ljud/ut/valj.log 2>/dev/null | tail -1)
 git add -- spel/audio tools/ljud
 if git diff --cached --quiet -- spel/audio tools/ljud; then echo "$(date '+%F %T') st_commit: inget nytt i spel/audio"; exit 0; fi
-git commit -q -m "feat(ljud): egen AI-musik och 17 effekter (ACE-Step + Stable Audio, lokalt)
+git commit -q -m "Egen AI-musik och ljudeffekter (ACE-Step + Stable Audio, lokalt)
 
-Lobbymusiken är en sömlös slinga från ACE-Step, och effekterna för kassan, popcornen, salongen,
-publiken och bygget är från Stable Audio Open, gjorda på det egna grafikkortet. Bästa tagningen
+Två låtar och 30 effekter är gjorda på det egna grafikkortet. Bästa tagningen
 valdes på mått av tools/ljud/st_valj.py; manifest.json listar filerna. Kontroll: ${KONTROLL:-?}
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" -- spel/audio tools/ljud \
-  && { echo "$(date '+%F %T') st_commit: $(git log -1 --oneline)"; klart ljud "Home Makeover: 1 låt och 17 ljud är klara och committade (spel/audio, $(git log -1 --format=%h)). Kontroll: ${KONTROLL:-?}"; } \
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>" -- spel/audio tools/ljud \
+  && { echo "$(date '+%F %T') st_commit: $(git log -1 --oneline)"; klart ljud "Home Makeover: musiken och ljuden är klara och committade (spel/audio, $(git log -1 --format=%h)). Kontroll: ${KONTROLL:-?}"; } \
   || { echo "$(date '+%F %T') st_commit: commit misslyckades"; klart annat "Home Makeover ljud är gjorda men commit misslyckades; se tools/ljud/ut/kedja.log."; }

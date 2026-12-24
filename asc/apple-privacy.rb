@@ -8,7 +8,7 @@ require 'spaceship'
 
 BUNDLE = 'io.eightbitcat.homemakeover'
 # Home Makeover: Fix & Flip (1.0, 2026-12-21), allt inte kopplat till någon identitet (inga konton), ingen spårning:
-# - kompiskoden skickar ett slumpat installations-id, salongens namn ur spelets lista och dagens resultat (kunder) till
+# - kompiskoden skickar ett slumpat installations-id, spelarens namn ur spelets lista och dagens resultat (sålda hus) till
 #   makeover.8bitcat.io = USER_ID + GAMEPLAY_CONTENT, appens funktion
 # - pushkoden (servernotiser) = DEVICE_ID, appens funktion
 # - stats8 (anonym statistik) = PRODUCT_INTERACTION + DEVICE_ID + OTHER_DIAGNOSTIC_DATA + PURCHASE_HISTORY, Analytics

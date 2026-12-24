@@ -1,6 +1,6 @@
 // Home Makeover: Fix & Flip – servern (Cloudflare Worker + en SQLite-Durable Object, gratisnivån, ingen cron).
-// Kopierad från heroes-tycoon/server (Dawnkeep Heroes) 2026-12-20. Kompisar via sexsiffrig kod, dagens resultat (biljetter
-// incheckade i dag), kompispush («din kompis driver sin salong nu») och kom tillbaka-push. Inget konto, ingen inloggning. Hela kontraktet
+// Kopierad från heroes-tycoon/server (Dawnkeep Heroes) 2026-12-20. Kompisar via sexsiffrig kod, dagens resultat (sålda hus
+// i dag), kompispush («din kompis renoverar just nu») och kom tillbaka-push. Inget konto, ingen inloggning. Hela kontraktet
 // står i README.md. /lana, /tack och /tack/hamta finns kvar från skalet så att klientskalet (vanner.js) inte går sönder,
 // men Home Makeover 1.0 behöver dem inte. Kort:
 //   POST /reg        {id, namn, sprak, tz, token?, rang?, streak?}             → {kod}
@@ -18,7 +18,7 @@
 //        · /test/texter {nyckel, sprak} · /test/larm {nyckel}  (bara med TEST_NYCKEL)
 // Kom tillbaka-pushen körs av hubbens larm (alarm) varje timme – kontots fem gratis cron-triggers är slut.
 // Tysta timmar 21–08 i mottagarens tid (spelens notisregel).
-// Lagras: id, kod, smeknamn, språk, tidszon, pushkod, rang (salongens nivå), streak, dagens resultat och när appen senast
+// Lagras: id, kod, smeknamn, språk, tidszon, pushkod, rang (spelarens nivå), streak, dagens resultat och när appen senast
 // hördes av. Hemligheter: APNS_KEY (Apples .p8), TEST_NYCKEL. Variabler: TEAM_ID, APNS_KEY_ID, TOPIC.
 import { DurableObject } from 'cloudflare:workers';
 
@@ -137,7 +137,7 @@ async function apnsJwt(env) {
   jwt = `${h}.${k}.${b64u(sig)}`; jwtT = s;
   return jwt;
 }
-const DJUP = { van: 'dagens', tillbaka: 'dagens', tack: 'tack' }; // appen öppnar salongen för allt utom tack
+const DJUP = { van: 'dagens', tillbaka: 'dagens', tack: 'tack' }; // appen öppnar kartan för allt utom tack
 async function skickaPush(env, token, body, typ) {
   if (!env.APNS_KEY) return { status: 0, reason: 'ingen APNS_KEY' };
   try {
@@ -181,12 +181,12 @@ async function tillbaka(env, nu, hub = hubOf(env)) {
 function landning(kod) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apple-itunes-app" content="app-id=${APP_ID}"><meta name="robots" content="noindex"><title>Home Makeover: Fix & Flip</title>
-<style>html,body{height:100%;margin:0}body{background:#2a1c1e;background-image:linear-gradient(180deg,#a8645a 0%,#e88a9a 60%,#ffe8d8 100%);color:#fff8ec;font:17px/1.5 Georgia,'Times New Roman',serif;display:flex;align-items:center;justify-content:center;text-align:center}
-main{padding:32px 24px;max-width:360px;background:rgba(42,28,30,.9);border:2px solid #f6b8c0;border-radius:14px;margin:16px}h1{font-size:28px;margin:0 0 8px;letter-spacing:.5px;color:#f6b8c0}p{margin:0 0 20px;color:#ecdcc4}
-.kod{font:700 34px/1 ui-monospace,Menlo,monospace;letter-spacing:6px;color:#f6b8c0;margin:0 0 28px}
-a.knapp{display:block;background:#f6b8c0;color:#2a1c1e;text-decoration:none;font-weight:700;padding:15px 20px;border-radius:12px;margin:0 0 18px}
-a.lank{color:#e8b98a;font-size:15px}</style></head><body><main>
-<h1>Home Makeover: Fix & Flip</h1><p>A friend invites you to run a salon. Add their code, start with one chair in a tiny shop and grow it into a spa by the lake!</p>
+<style>html,body{height:100%;margin:0}body{background:#2a1c1e;background-image:linear-gradient(180deg,#5a90dc 0%,#a8d0f0 55%,#f6d08c 100%);color:#fff8ec;font:17px/1.5 Georgia,'Times New Roman',serif;display:flex;align-items:center;justify-content:center;text-align:center}
+main{padding:32px 24px;max-width:360px;background:rgba(42,28,30,.9);border:2px solid #f6d050;border-radius:14px;margin:16px}h1{font-size:28px;margin:0 0 8px;letter-spacing:.5px;color:#f6d050}p{margin:0 0 20px;color:#ecdcc4}
+.kod{font:700 34px/1 ui-monospace,Menlo,monospace;letter-spacing:6px;color:#f6d050;margin:0 0 28px}
+a.knapp{display:block;background:#f6d050;color:#2a1c1e;text-decoration:none;font-weight:700;padding:15px 20px;border-radius:12px;margin:0 0 18px}
+a.lank{color:#f0c890;font-size:15px}</style></head><body><main>
+<h1>Home Makeover: Fix & Flip</h1><p>A friend invites you to a small town by the sea. Add their code, fix up forgotten houses and sell them to buyers with a wish list!</p>
 <div class="kod">${kod}</div>
 <a class="knapp" href="homemakeover://v/${kod}">Open Home Makeover</a>
 <a class="lank" href="${APPSTORE}">Don't have the game? Get it on the App Store</a>
@@ -359,7 +359,7 @@ export class Hub extends DurableObject {
     if (!r) {
       r = { kod: this.nyKod(), token: null };
       this.sql.exec('INSERT INTO spelare (id, kod, namn, sprak, tz, rang, streak, sedd) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
-        id, r.kod, p.namn || 'Salon', p.sprak || 'en', p.tz || '0', p.rang, p.streak || 0, nu);
+        id, r.kod, p.namn || 'Fixer', p.sprak || 'en', p.tz || '0', p.rang, p.streak || 0, nu);
     } else {
       const ny = (k) => p[k] != null && p[k] !== r[k];
       if (ny('namn') || ny('sprak') || ny('tz') || ny('rang') || ny('streak') || r.tb || nu - r.sedd > MIN)
@@ -406,7 +406,7 @@ export class Hub extends DurableObject {
     return { ok: true };
   }
   // dagens resultat: antalet kunder (stjarnor) växer under dagen, så värdena höjs men sänks aldrig samma dag.
-  // Kompispushen («din kompis driver sin salong nu») går första gången i dag som minst en biljett sålts.
+  // Kompispushen («din kompis renoverar just nu») går första gången i dag som minst en biljett sålts.
   dag(id, p, nu) {
     const jag = this.jag(id, nu);
     if (!jag) return { ok: false, fel: 'id' };
