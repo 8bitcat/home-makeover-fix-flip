@@ -43,13 +43,12 @@ const tyst404 = (pr) => pr.catch((e) => { if (e.status === 404) return null; thr
 const PFX = 'io.eightbitcat.homemakeover.';
 // { sku: PFX + '<nyckel>', typ: 'CONSUMABLE' | 'NON_CONSUMABLE', usd: 0.99, loc: { 'en-US': [namn ≤ 30, beskrivning ≤ 45], sv: [...] } }
 const PRODUKTER = [
-  { sku: PFX + 'pase', typ: 'CONSUMABLE', usd: 0.99, loc: { 'en-US': ['Diamond Pouch', '200 diamonds for your salon'], sv: ['Diamantpåse', '200 diamanter till salongen'] } },
-  { sku: PFX + 'startpaket', typ: 'NON_CONSUMABLE', usd: 2.99, loc: { 'en-US': ['Starter Pack', '500 diamonds, golden palm, 2 h double coins'], sv: ['Startpaket', '500 diamanter, guldpalm, dubbla mynt i 2 h'] } },
-  { sku: PFX + 'tema', typ: 'CONSUMABLE', usd: 1.99, bild: 'granskning-tema.jpg', loc: { 'en-US': ['Theme Pack', '3 decorations, theme hats and 300 diamonds'], sv: ['Temapaket', '3 dekorationer, hattar och 300 diamanter'] } },
-  { sku: PFX + 'receptionist', typ: 'NON_CONSUMABLE', usd: 4.99, loc: { 'en-US': ['VIP Receptionist', 'Checks in every guest at once, forever'], sv: ['VIP-receptionist', 'Checkar in alla kunder direkt, för alltid'] } },
-  { sku: PFX + 'lyx', typ: 'NON_CONSUMABLE', usd: 5.99, loc: { 'en-US': ['Luxury Furniture', 'Marble, golden mirrors and 20% more pay'], sv: ['Lyxmöbler', 'Marmor, guldspeglar och 20 % mer betalt'] } },
-  { sku: PFX + 'kista', typ: 'CONSUMABLE', usd: 9.99, loc: { 'en-US': ['Diamond Chest', '3,000 diamonds for your salon'], sv: ['Diamantkista', '3 000 diamanter till salongen'] } },
-  { sku: PFX + 'allt', typ: 'NON_CONSUMABLE', usd: 24.99, loc: { 'en-US': ['The Whole Spa', 'Every upgrade, double coins, 5,000 diamonds'], sv: ['Allt i spa', 'Allt, dubbla mynt och 5 000 diamanter'] } },
+  { sku: PFX + 'pase', typ: 'CONSUMABLE', usd: 0.99, loc: { 'en-US': ['Coin Pouch', '5,000 coins for tools and furniture'], sv: ['Myntpåse', '5 000 mynt till verktyg och möbler'] } },
+  { sku: PFX + 'startpaket', typ: 'NON_CONSUMABLE', usd: 2.99, loc: { 'en-US': ['Starter Pack', 'Golden broom, Retro style and 5,000 coins'], sv: ['Startpaket', 'Guldkvast, stilen Retro och 5 000 mynt'] } },
+  { sku: PFX + 'stilpaket', typ: 'NON_CONSUMABLE', usd: 3.99, loc: { 'en-US': ['Style Pack', 'The styles Nordic, Country and Coastal'], sv: ['Stilpaket', 'Stilarna Nordisk, Lantlig och Kust'] } },
+  { sku: PFX + 'proffs', typ: 'NON_CONSUMABLE', usd: 5.99, loc: { 'en-US': ['Pro Tools', 'Repairs take half the time, forever'], sv: ['Proffsverktyg', 'Reparationer på halva tiden, för alltid'] } },
+  { sku: PFX + 'kista', typ: 'CONSUMABLE', usd: 9.99, loc: { 'en-US': ['Coin Chest', '60,000 coins for houses and styles'], sv: ['Myntkista', '60 000 mynt till hus och stilar'] } },
+  { sku: PFX + 'allt', typ: 'NON_CONSUMABLE', usd: 24.99, loc: { 'en-US': ['The Whole Workshop', 'All 7 styles, Pro Tools and 100,000 coins'], sv: ['Hela verkstaden', 'Alla 7 stilar, Proffsverktyg, 100 000 mynt'] } },
 ];
 // övriga språk: app/iap-<ASC-språk>.json { "<nyckel>": [namn, beskrivning] } (skrivs av spelsessionen med översättningarna)
 const IAPDIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'app');
