@@ -6,8 +6,8 @@ med venv:erna i `D:\GamesProjects\ai-ljud` (samma kedja som Dino Zoo Tycoon), in
 
 | Del | Antal | Modell | Skript |
 |---|---|---|---|
-| Musik: `lobby` (biografens lobby), sömlös slinga 60–90 s | 1 låt × 2 tagningar | ACE-Step | `gen_st_musik.py` |
-| Effekter: biljett, bygg, fanfar, gava, kassa, klick, kop, mynt, oj, pling, stad, popcorn, gong, projektor, skratt, jubel, flamt | 17 ljud × 3 tagningar | Stable Audio Open | `gen_st_sfx.py`, promptarna i `st_promptar.py` |
+| Musik: `stad` (kartan) och `jobb` (rummen), sömlösa slingor 60–90 s | 2 låtar × 2 tagningar | ACE-Step | `gen_st_musik.py` |
+| 30 effekter × 3 tagningar | Stable Audio Open | `gen_st_sfx.py`, promptarna i `st_promptar.py` |
 | Val, trimning, nivå, kodning till `spel/audio/`, `manifest.json`, README, kontroll | – | ingen GPU | `st_valj.py auto` |
 | Commit av `spel/audio/` och notis till Carl i Tornet | – | – | `st_commit.sh` |
 

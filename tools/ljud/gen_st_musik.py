@@ -1,4 +1,4 @@
-"""SALON TYCOON — musik med ACE-Step v1 3.5B (lokalt, Apache 2.0), instrumentalt, egna melodier.
+"""HOME MAKEOVER — musik med ACE-Step v1 3.5B (lokalt, Apache 2.0), instrumentalt, egna melodier.
 Kopia av dino-zoo-tycoon-1.1/tools/ljud/gen_dz_musik.py. Filen hamnar i spel/audio/music/: lobby (biografens lobby,
 slinga 60–90 s). Två tagningar; st_valj.py väljer den bästa.
 
@@ -17,17 +17,16 @@ sys.path.insert(0, AI)
 
 ROT = os.path.dirname(os.path.abspath(__file__))
 UT = os.path.join(ROT, "ut", "musik")
-BAS = ("instrumental, original melody, no vocals, video game soundtrack for a cozy pixel art beauty salon "
-       "and spa tycoon game, high quality")
+BAS = ("instrumental, original melody, no vocals, video game soundtrack for a cozy pixel art house renovation game "
+       "in a small seaside town, high quality")
 LATAR = {
-    # salongen: saxar, föhn och glada kunder
-    "salong": (f"{BAS}, relaxed sunny bossa nova, 112 bpm, nylon string guitar comping, soft shaker and rim click, "
-               "warm upright bass, light vibraphone melody with a playful flute answer, elegant, cheerful and cozy, "
-               "seamless loop, D major", 100.0, (1, 2)),
-    # spat: bastu, massage och pool
-    "spa": (f"{BAS}, calm lounge jazz for a warm spa, 76 bpm, mellow electric piano chords, soft brushed drums, "
-            "warm double bass, slow celesta and harp melody, airy pads, soothing, dreamy and warm, seamless loop, "
-            "B flat major", 100.0, (1, 2)),
+    # kartan: staden vid havet
+    "stad": (f"{BAS}, calm sunny acoustic folk, 96 bpm, fingerpicked acoustic guitar, soft ukulele strumming, warm upright "
+             "bass, light glockenspiel melody with an accordion answer, gentle brushes, seaside morning, happy and relaxed, "
+             "seamless loop, G major", 100.0, (1, 2)),
+    # rummen: man jobbar
+    "jobb": (f"{BAS}, cheerful bouncy folk pop, 116 bpm, ukulele strumming, acoustic guitar, hand claps, soft kick, "
+             "whistling-like recorder melody, pizzicato strings, light and busy but cozy, seamless loop, C major", 100.0, (1, 2)),
 }
 
 

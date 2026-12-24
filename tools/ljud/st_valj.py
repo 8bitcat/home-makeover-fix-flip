@@ -1,4 +1,4 @@
-"""SALON TYCOON — efterbehandling, val och kodning till spelet. Ingen GPU.
+"""HOME MAKEOVER — efterbehandling, val och kodning till spelet. Ingen GPU.
 Kopia av hotel-tycoon-pixel-resort/tools/ljud/ht_valj.py.
 
   venv-ace/Scripts/python st_valj.py auto       trimma + mät alla varianter, välj bästa, koda sfx och musik,
@@ -31,19 +31,16 @@ FFMPEG = shutil.which("ffmpeg") or (r"C:\Users\palss\AppData\Local\Microsoft\Win
                                      r".Winget.Source_8wekyb3d8bbwe\ffmpeg-9.0.1-full_build\bin\ffmpeg.exe")
 
 # musik: (slinga?, min s, max s)
-LATAR = {"salong": (True, 60.0, 90.0), "spa": (True, 60.0, 90.0)}
+LATAR = {"stad": (True, 60.0, 90.0), "jobb": (True, 60.0, 90.0)}
 # sfx: (minsta önskade längd, längsta längd) i s
-LANGD = {"klocka": (0.4, 1.3), "dorr": (0.4, 1.3), "pling": (0.4, 1.2), "oj": (0.2, 0.7), "sax": (0.2, 0.8),
-         "fon": (0.6, 1.6), "vatten": (0.5, 1.6), "bubblor": (0.5, 1.6), "anga": (0.8, 2.2), "fniss": (0.3, 1.0),
-         "bygg": (0.3, 1.2), "avtack": (0.5, 1.6), "mynt": (0.15, 0.6), "kassa": (0.5, 1.2), "kop": (0.3, 0.9),
-         "gava": (0.5, 1.4), "klick": (0.03, 0.15), "fanfar": (1.2, 2.8)}
+LANGD = {"sopa": (0.2, 0.6), "skrap": (0.2, 0.7), "riv": (0.3, 1.0), "nat": (0.15, 0.6), "hammare": (0.1, 0.4), "spackel": (0.15, 0.5), "glas": (0.1, 0.6), "ror": (0.15, 0.6), "vatten": (0.5, 1.5), "el": (0.1, 0.6), "kakel": (0.08, 0.4), "slip": (0.15, 0.5), "rulla": (0.4, 1.2), "stall": (0.15, 0.7), "duns": (0.1, 0.5), "dorr": (0.4, 1.3), "skylt": (0.3, 1.2), "oppna": (0.1, 0.5), "stang": (0.05, 0.3), "klick": (0.03, 0.15), "fel": (0.2, 0.7), "pling": (0.4, 1.2), "klart": (0.4, 1.2), "stjarna": (0.4, 1.1), "mynt": (0.15, 0.6), "kassa": (0.5, 1.3), "kop": (0.3, 0.9), "gava": (0.5, 1.4), "niva": (1.0, 2.4), "fanfar": (1.2, 2.8)}
 NYA = list(LANGD)
 TOPP = 10 ** (-1.5 / 20)   # -1,5 dBFS: marginal för AAC, så att inget klipper efter kodningen
 MAL_RMS = -16.0            # dBFS i den hörbara delen: effekterna låter ungefär lika starka
 AAC_TAK = -1.0             # toppen efter kodningen får vara högst så här (dBFS)
 FLERA = {"tyst": 60, "live": 50}
-OPT = {**{k: FLERA for k in ("bygg", "kassa", "sax", "fon", "vatten", "bubblor", "anga", "fniss", "dorr")},
-       "klocka": {"tyst": 48, "live": 50}, "gava": {"tyst": 48, "live": 50}, "avtack": {"tyst": 48, "live": 50}, "oj": {"tyst": 45}}
+OPT = {**{k: FLERA for k in ("skrap", "riv", "ror", "vatten", "rulla", "stall", "dorr", "skylt", "kassa")},
+       "gava": {"tyst": 48, "live": 50}, "fel": {"tyst": 45}, "klart": {"tyst": 48, "live": 50}, "niva": {"tyst": 48, "live": 50}}
 
 
 def hp(x, sr, f=40):

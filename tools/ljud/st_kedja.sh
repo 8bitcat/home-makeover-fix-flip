@@ -13,7 +13,7 @@ cd $AI
 export SANTA_LAS_I_SKRIPTET=1 PYTHONIOENCODING=utf-8 SANTA_MAX_GB=${SANTA_MAX_GB:-8} SANTA_MUSIK_VRAM=${SANTA_MUSIK_VRAM:-6.0}   # skrivbordet tar ~5,7 GB; Windows lånar RAM vid behov
 mkdir -p $MT/ut
 export MT_KO_NR=${MT_KO_NR:-${JOBB_KO_NR:-}}
-TOT=20   # 2 låtar + 18 ljud
+TOT=32   # 2 låtar + 30 ljud
 framsteg() { [ -n "$MT_KO_NR" ] && venv/Scripts/python.exe /d/GamesProjects/_lock/framsteg.py gpu "$MT_KO_NR" "$1" $TOT ljud "$2" >/dev/null 2>&1; true; }
 
 STEGLOGG=$MT/ut/vakt-steg
@@ -47,7 +47,7 @@ steg() {   # steg <logg> <venv-python> <skript> [args]
 }
 
 N=0
-for LAT in salong spa; do   # en process per låt (KO.md tips 6); ett dödat försök körs om
+for LAT in stad jobb; do   # en process per låt (KO.md tips 6); ett dödat försök körs om
   framsteg $N "ACE-Step: Home Makeover musik $LAT"
   OK=""
   for FORSOK in 1 2 3 4; do
@@ -57,7 +57,7 @@ for LAT in salong spa; do   # en process per låt (KO.md tips 6); ett dödat fö
   [ -n "$OK" ] || { echo "MUSIK $LAT MISSLYCKADES, se $MT/ut/musik-$LAT-*.log"; exit 1; }
   N=$((N + 1))
 done
-framsteg 2 "Stable Audio: Home Makeover ljud (18 st)"
+framsteg 2 "Stable Audio: Home Makeover ljud (30 st)"
 OK=""
 for FORSOK in 1 2 3; do
   steg $MT/ut/sfx-$FORSOK.log venv/Scripts/python.exe $MT/gen_st_sfx.py && { OK=1; break; }
