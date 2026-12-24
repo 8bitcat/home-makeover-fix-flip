@@ -52,6 +52,11 @@ for p in @capacitor-community/in-app-review @capacitor/app @capacitor/local-noti
   done
 done
 
+# köpskyddet (APPLE-FEL.md D): ett köp som blir klart innan sidan har laddat sparas tills spelet lyssnar
+KOPS=$(ls "$UT"/plugins/native-purchases/ios/Sources/*/NativePurchasesPlugin.swift)
+sed -i 's/notifyListeners("transactionUpdated", data: payload)/notifyListeners("transactionUpdated", data: payload, retainUntilConsumed: true)/' "$KOPS"
+grep -q 'payload, retainUntilConsumed: true' "$KOPS" || { echo "hittade inte transactionUpdated i NativePurchasesPlugin.swift"; exit 1; }
+
 mkdir -p "$UT/res"
 rsync -a "$IOS/public" "$IOS/capacitor.config.json" "$IOS/config.xml" "$UT/res/"
 echo "klart: $UT ($NAMN, $BUNDLE, version $VERSION, bygge $BUILD)"
