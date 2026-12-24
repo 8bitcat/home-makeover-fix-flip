@@ -1,5 +1,5 @@
 """SALON TYCOON — ljudeffekter med Stable Audio Open 1.0 (lokalt på grafikkortet, inga nycklar).
-Kopia av dino-zoo-tycoon-1.1/tools/ljud/gen_dz_sfx.py. Namnen = filerna i spel/audio/sfx/
+Kopia av dino-zoo-tycoon-1.1/tools/ljud/gen_dz_sfx.py. Namnen = filerna i ljud-ej-godkant/sfx/
 Konceptet: mysigt pixelspel om en biograf (kassa, popcorn, salonger, publik, städning).
 
   python santa_kor.py venv/Scripts/python.exe <denna fil>              alla, 3 varianter → ut/sfx/raw/<namn>_<k>.wav

@@ -64,7 +64,7 @@ och med Safaris motor (`WEBKIT=1`).
 - Allt är omritat före 1.0: kartan, rummen, 43 möbler i sju stilar, figurerna, reparationerna, ikonerna, menyramarna, appikonen, startbilden och butiksbilderna. Tornsidan har 50 par.
 - Köpskyddet (`kopskydd.js`) är med från början, och pluginet sparar sena köp tills spelet lyssnar.
 - Likheten mot Salon, Pet Shop och Director Life blev 31–32 % med köpskyddet (gränsen är 30 %). Ljudsystemet och språkvalet skrevs därför om som egen kod. Nu högst 28 %.
-- Ljuden är gjorda med lokal AI. Alla 32 filer avkodas och spelas, men ingen har lyssnat på dem. Vatten, mynt och kassa är höjda.
+- Ljuden i bygge 2 är gjorda med lokal AI och inte godkända av Carl. 1.0.1 ersätter dem med musik och 30 effekter gjorda i kod (`spel/js/ljud.js`) och släpps när 1.0 är godkänd.
 - Prov efter omritningen: guide, hoppa över, köp, köpskydd, spela, menyer på 15 språk, Safaris motor, servern. 0 fel. Balansen: I BALANS, 17 av 20 mål, 3 är inte aktuella.
 
 ## Inskicket

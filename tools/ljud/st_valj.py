@@ -26,7 +26,7 @@ ROT = os.path.dirname(os.path.abspath(__file__))
 RAW = os.path.join(ROT, "ut", "sfx", "raw")
 PROC = os.path.join(ROT, "ut", "sfx", "proc")
 MUS = os.path.join(ROT, "ut", "musik")
-SPEL = os.environ.get("MT_SPEL", os.path.normpath(os.path.join(ROT, "..", "..", "spel", "audio")))
+SPEL = os.environ.get("MT_SPEL", os.path.normpath(os.path.join(ROT, "..", "..", "ljud-ej-godkant")))
 FFMPEG = shutil.which("ffmpeg") or (r"C:\Users\palss\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft"
                                      r".Winget.Source_8wekyb3d8bbwe\ffmpeg-9.0.1-full_build\bin\ffmpeg.exe")
 

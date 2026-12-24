@@ -1,7 +1,7 @@
 // Bygger app/www/ – Home Makeover: Fix & Flip som det ligger i iPhone-appen (Capacitor). Spelet (spel/) har inga
 // byggsteg, så det här kopierar bara filerna och kontrollerar att index.html inte hämtar något utifrån (allt ska ligga
 // lokalt, så att appen startar utan nät). Grafiken ritas i koden (spel/js), ikonen och startbilden ligger i
-// spel/assets/ui/ och ljuden i spel/audio/. (Kopierad från heroes-tycoon/app/build.mjs 2026-12-20.)
+// spel/assets/ui/. Allt ljud görs i kod (spel/js/ljud.js), och en ljudfil i bygget stoppar det. (Kopierad från heroes-tycoon/app/build.mjs 2026-12-20.)
 //   node build.mjs       (körs av "npm run sync" och av ios-linux/bygg.sh steg 1)
 import fs from 'fs';
 import path from 'path';
@@ -11,9 +11,9 @@ const APP = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(AP
 fs.rmSync(WWW, { recursive: true, force: true });
 fs.mkdirSync(WWW, { recursive: true });
 
-// spelet: index.html och js/ måste finnas; audio/ och assets/ följer med när de finns
-for (const f of ['index.html', 'stil.css', 'js', 'fonts', 'audio', 'assets']) {
-  if (!fs.existsSync(path.join(SPEL, f))) { if (f === 'audio' || f === 'assets') { console.warn(`⚠ spel/${f} saknas än – hoppas över`); continue; } throw new Error(`saknas i spelet: spel/${f}`); }
+// spelet: index.html och js/ måste finnas; assets/ följer med när den finns
+for (const f of ['index.html', 'stil.css', 'js', 'fonts', 'assets']) {
+  if (!fs.existsSync(path.join(SPEL, f))) { if (f === 'assets') { console.warn(`⚠ spel/${f} saknas än – hoppas över`); continue; } throw new Error(`saknas i spelet: spel/${f}`); }
   fs.cpSync(path.join(SPEL, f), path.join(WWW, f), { recursive: true, filter: (src) => !/README\.md$|CREDITS\.md$/.test(src) && !/[\\/]_preview([\\/]|$)/.test(src) });
 }
 for (const f of ['privacy.html', 'support.html']) if (fs.existsSync(path.join(SPEL, f))) fs.copyFileSync(path.join(SPEL, f), path.join(WWW, f));
@@ -47,5 +47,9 @@ const cdn = [];
 })(path.join(WWW, 'js'));
 if (cdn.length) console.warn(`⚠ spelkoden hämtar från CDN (fungerar inte utan nät):\n  ${cdn.join('\n  ')}`);
 
+// bara ljud som Carl har lyssnat på och godkänt får följa med (OMRITNING.md steg 5). AI-ljuden ligger i ljud-ej-godkant/
+const ljudfiler = fs.readdirSync(WWW, { recursive: true }).filter((f) => /\.(m4a|mp3|wav|ogg|aac|flac|caf|opus)$/i.test(f));
+if (ljudfiler.length) throw new Error(`ljudfiler i bygget som inte är godkända: ${ljudfiler.join(', ')}`);
+
 const antal = (function n(d) { let k = 0; for (const e of fs.readdirSync(d, { withFileTypes: true })) k += e.isDirectory() ? n(path.join(d, e.name)) : 1; return k; })(WWW);
-console.log(`✓ app/www byggd: ${antal} filer`);
+console.log(`✓ app/www byggd: ${antal} filer, ${ljudfiler.length} ljudfiler`);

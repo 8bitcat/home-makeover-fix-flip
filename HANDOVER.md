@@ -12,6 +12,15 @@ Koncept, balansplan, köpplan och funktionsplan: `KONCEPT.md`. Alla val och K1�
 - Självuppdateringen är förberedd (`node tools/slapp.mjs 1.0.1 "…"`), men får köras först när 1.0 är ute. `version.json` skapas av första släppet.
 - Ett riktigt köp i TestFlight är inte gjort. Köpen är provade mot en låtsad App Store (köpkollen 6 av 6).
 
+## NÄSTA STEG: släpp 1.0.1 direkt när 1.0 är godkänd
+Bygge 2 hos Apple innehåller 32 AI-ljud (musik och effekter) som Carl inte har lyssnat på. Inskicket rörs inte. 1.0.1 har allt ljud gjort i kod.
+1. När 1.0 är READY_FOR_SALE (läget: `node asc/asc-app.mjs koll`): `node tools/slapp.mjs 1.0.1 "Ny musik och nya ljud"`.
+   Skriptet säger STOPP så länge spelet inte finns i App Store. Det kan dröja en stund efter godkännandet, så försök då igen.
+2. Kolla att det står «0 ljudfiler» i utskriften och att https://8bitcat.github.io/home-makeover-fix-flip/version.json svarar med 1.0.1.
+- Koden är klar på main, och paketet är provbyggt: 48 filer, 0 ljudfiler.
+- AI-filerna är sparade i `ljud-ej-godkant/`, som inte byggs med. `app/build.mjs` stoppar bygget om en ljudfil följer med, så nästa appversion är också utan dem.
+- Fråga inte Carl om AI-ljudet, frågan är lagd åt sidan.
+
 ## Så här gör man
 - **Bygga:** `node D:/GamesProjects/kontrolltorn/app/jobb/jobb.mjs ny --ko bygg …`, sedan `kor <jobb> -- wsl.exe -d Ubuntu -- bash
   /mnt/c/GamesProjects/home-makeover-fix-flip/ios-linux/bygg.sh makeover <version>` (med `MSYS_NO_PATHCONV=1`).

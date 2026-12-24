@@ -1,5 +1,5 @@
 """HOME MAKEOVER — musik med ACE-Step v1 3.5B (lokalt, Apache 2.0), instrumentalt, egna melodier.
-Kopia av dino-zoo-tycoon-1.1/tools/ljud/gen_dz_musik.py. Filen hamnar i spel/audio/music/: lobby (biografens lobby,
+Kopia av dino-zoo-tycoon-1.1/tools/ljud/gen_dz_musik.py. Filen hamnar i ljud-ej-godkant/music/: lobby (biografens lobby,
 slinga 60–90 s). Två tagningar; st_valj.py väljer den bästa.
 
   set SANTA_LAS_I_SKRIPTET=1 & python santa_kor.py venv-ace/Scripts/python.exe <denna fil> lobby [--fro 3]
