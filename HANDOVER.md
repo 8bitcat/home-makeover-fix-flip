@@ -5,7 +5,7 @@ integritet, support och senare version.json). Server: Cloudflare Worker `makeove
 Koncept, balansplan, köpplan och funktionsplan: `KONCEPT.md`. Alla val och K1–K27-kontrollen: `BESLUT.md`.
 
 ## Läget nu
-**24 dec 2026: 1.0 bygge 2 är VALID i TestFlight och skickas in till App Review (släpps direkt efter godkännande).**
+**24 dec 2026: 1.0 bygge 2 är VALID i TestFlight och väntar på App Review, inskick 82f27bf3 (släpps direkt efter godkännande).**
 - Hela spelet är omritat i Drömgården-stilen med Opus 5.6. Före och efter: https://kingensdator.taildec823.ts.net/rapport/home-makeover-fix-flip-omritning/
 - Bygge 1 (05:16) saknar köpskyddet och det egna ljudsystemet. Använd det inte.
 - Butiksbilderna, köpens granskningsbild och appikonen byttes till den nya grafiken 24 dec. Spelet har inget Game Center.

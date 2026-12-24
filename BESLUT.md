@@ -68,4 +68,5 @@ och med Safaris motor (`WEBKIT=1`).
 - Prov efter omritningen: guide, hoppa över, köp, köpskydd, spela, menyer på 15 språk, Safaris motor, servern. 0 fel. Balansen: I BALANS, 17 av 20 mål, 3 är inte aktuella.
 
 ## Inskicket
-@@INSKICK@@
+- **24 dec 2026 05:50:** 1.0 (bygge 2) skickad till App Review med alla sex köpen, inskick 82f27bf3. WAITING_FOR_REVIEW, släpps direkt efter godkännande, 174 länder (inte Kina).
+- **Apprapporten** beställs i tornet när Carl har tackat ja till TestFlight (läget var INVITED vid inskicket).
