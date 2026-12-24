@@ -157,8 +157,8 @@
       "size": 4395
     },
     "index.html": {
-      "sha256": "f4db6bb8d11cde96f19c0f2a5ed67663c0abb7a0d4e3a3bd93836fd1960c6b82",
-      "size": 1103
+      "sha256": "b6d086255262e975eddeab1338265e55c7347669bb412560c6ef2978fcd9b719",
+      "size": 1142
     },
     "js/balans.js": {
       "sha256": "a32c349afa60695817209d36c099c367717754d96e8b9e4cbaabffa342a320fd",
@@ -245,8 +245,8 @@
       "size": 27180
     },
     "js/i18n.js": {
-      "sha256": "14d6b6093139d02e5e3a4bbc4000625848d6f2bff4970960071034f0aa1263f6",
-      "size": 2348
+      "sha256": "c479497e9fb039e7f9f530191609eacf3e5bfb017d90ce22f6e540628c7ba328",
+      "size": 1871
     },
     "js/ikon.js": {
       "sha256": "5ed6fc94da05c7e08f13d2722f909c1309e6f14acc6fe3b21ba2b9583bf23cee",
@@ -260,9 +260,13 @@
       "sha256": "58fe7315011511f227aa75c7892817d501949ac224b5591f4b4a83f43cd7cce7",
       "size": 7640
     },
+    "js/kopskydd.js": {
+      "sha256": "fb04bfd3aae5dda93fcee85262b00e3e5d8f8d8c86cbe4d96b235efd3f3b1567",
+      "size": 16480
+    },
     "js/ljud.js": {
-      "sha256": "6af0bb383d3ecbcc0eb7e8de3b2923c1879dd362189687d2effc8083a9d211a0",
-      "size": 5452
+      "sha256": "bfa9ca4102eab5584957f7ac4900aba4bfef6b19710bb42cd91a58831c528c05",
+      "size": 6229
     },
     "js/mini.js": {
       "sha256": "b856444b6d904b91146e7189cd2bc7647a62999a86e23c2928bc2332038fa198",
@@ -277,8 +281,8 @@
       "size": 18
     },
     "js/plattform.js": {
-      "sha256": "4673f9d41b2973adeb361da5e5ce2e863a9dd4e048a2f32bf02e26f0d5762d7b",
-      "size": 17735
+      "sha256": "e79c5a67477ca45e0ee5a9df7e90f93a72867d0b358156056c270e915d74c1f6",
+      "size": 17770
     },
     "js/rita.js": {
       "sha256": "7d35f97f58319b11ab4d0b5bdf3d45d71b373451f10efebc89dab59884634508",
