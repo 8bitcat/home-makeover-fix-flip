@@ -112,3 +112,5 @@ Alla 28 förslag är valda. Ordning: 1.0.2 = UX, spelmoment, animationer, p1, p2
 - **Rättat:** i «Mitt eget hus» gick det inte att trycka på en annan plats i rummet. Felet fanns sedan 1.0.
 - **Balansen**, `krav.mjs homemakeover` 25 dec 21:37 UTC: «I BALANS: Home Makeover: Fix & Flip – 18 av 21 mål klaras», 3 är inte aktuella, 0 missar. Mätperioden är ändrad från 30 till 60 dagar, eftersom allt nu är upplåst dag 51 (förut dag 27).
 - **Prov:** det nya provet `vecka` på 15 språk, menyer på 15 språk och hela sviten. 681 texter på 15 språk. Köpprovet 6 av 6.
+- **p3** PPO-test av första bilden: före och efter (dagens) mot kartan först, samma sex bilder i annan ordning på 15 språk. Hälften av besökarna ser varianten. Skickat till Apple 25 dec 22:51, inskick b1433dfc. Startas med `node asc/asc-ppo.mjs starta` när det är godkänt.
+- **Inskick:** 1.0.4 (bygge 4) skickad till App Review 25 dec 22:54 med köpet Vinterstilen, inskick 20df5dde. Släpps direkt efter godkännande. Bygge 4 finns i TestFlight (IN_BETA_TESTING, Carl INSTALLED). Inskickskollen: 0 fel. Likhetskollen: högst 23 % (gränsen är 30 %).
