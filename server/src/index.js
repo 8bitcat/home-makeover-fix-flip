@@ -122,6 +122,21 @@ const tyst = (nu, tz) => tystH(lokal(nu, tz).h);
 // dagen följer spelarens kalenderdag: godta UTC-dagen ± 1
 const dagOk = (dag, nu) => DAG_RE.test(dag) && [-1, 0, 1].some((k) => new Date(nu + k * DAG).toISOString().slice(0, 10) === dag);
 
+// veckans rum: ISO-veckan («2026-W52») och möblerna. Bara nycklar och heltal släpps in, aldrig fri text.
+function isoVecka(ms) {
+  const d = new Date(ms); d.setUTCHours(0, 0, 0, 0); d.setUTCDate(d.getUTCDate() + 3 - (d.getUTCDay() + 6) % 7);
+  const a = d.getUTCFullYear(), f = new Date(Date.UTC(a, 0, 4));
+  return `${a}-W${String(1 + Math.round(((d - f) / DAG - 3 + (f.getUTCDay() + 6) % 7) / 7)).padStart(2, '0')}`;
+}
+const veckaOk = (v, nu) => [-1, 0, 1].some((k) => isoVecka(nu + k * DAG) === v);
+const NYCKEL = /^[a-z0-9]{1,16}$/;
+function rumRen(x) {
+  if (!x || typeof x !== 'object' || !NYCKEL.test(x.typ || '') || !x.mob || typeof x.mob !== 'object') return null;
+  const mob = {};
+  for (const p of ['stor', 'sida', 'vagg', 'fram']) { const m = x.mob[p]; if (!Array.isArray(m) || !NYCKEL.test(m[0]) || !NYCKEL.test(m[1])) return null; mob[p] = [m[0], m[1]]; }
+  return { typ: x.typ, tapet: heltal(x.tapet, 0, 99), golv: heltal(x.golv, 0, 99), mob };
+}
+
 // ---------- APNs (samma upplägg som School Tycoon och Earn Your Time) ----------
 let jwt = null, jwtT = 0;
 const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -213,6 +228,12 @@ export default {
         if (!ID_RE.test(id)) return svar({ ok: false, fel: 'id', kod: null, vanner: [] }, 400);
         return svar(await hub.vanner(id, dagOk(dag, nu) ? dag : null, nu));
       }
+      if (sok === '/rum') {
+        const id = url.searchParams.get('id') || '', v = url.searchParams.get('vecka') || '';
+        if (!ID_RE.test(id)) return svar({ ok: false, fel: 'id' }, 400);
+        if (!veckaOk(v, nu)) return svar({ ok: false, fel: 'vecka' });
+        return svar(await hub.rumLista(id, v, nu));
+      }
       return svar({ ok: false, fel: 'okänd adress' }, 404);
     }
     if (req.method !== 'POST') return svar({ ok: false, fel: 'metod' }, 405);
@@ -300,6 +321,17 @@ export default {
       if (r.push) ctx.waitUntil(tackPush(env, { ...r.push, klass, guld: p.guld }));
       return svar({ ok: true });
     }
+    if (sok === '/rum') {
+      const rum = rumRen(d.rum), v = String(d.vecka || '');
+      if (!veckaOk(v, nu)) return svar({ ok: false, fel: 'vecka' });
+      if (!rum) return svar({ ok: false, fel: 'rum' });
+      return svar(await hub.rumIn(id, v, rum, nu));
+    }
+    if (sok === '/rum/stj') {
+      const n = Math.round(+d.n), nr = Math.round(+d.nr);
+      if (!(n >= 1 && n <= 3) || !(nr > 0)) return svar({ ok: false, fel: 'stj' });
+      return svar(await hub.rumStj(id, nr, n, nu));
+    }
     if (sok === '/tack/hamta') return svar(await hub.tackHamta(id, nu));
     if (sok === '/bort') return svar(await hub.bort(id));
     return svar({ ok: false, fel: 'okänd adress' }, 404);
@@ -312,6 +344,7 @@ export default {
 //          vpush (lokalt datum för senaste kompispush), tb (0–3 = skickade kom tillbaka-push), tb_t,
 //          lan_namn/lan_klass/lan_niva (hjälten som är utlånad till vännerna)
 // vanner   (a, b) = två koder, en rad åt varje håll
+// rum      veckans rum: nr, vecka («2026-W52»), kod, data (JSON: typ, tapet, golv, mob), t. rumstj: en röst (1–3) per rum och kod
 // tack     till (långivarens kod), fran (låntagarens kod), namn (låntagarens smeknamn), klass, hjalte, guld, t, hamtad
 export class Hub extends DurableObject {
   constructor(ctx, env) {
@@ -325,7 +358,9 @@ export class Hub extends DurableObject {
       CREATE TABLE IF NOT EXISTS vanner (a TEXT NOT NULL, b TEXT NOT NULL, t INTEGER NOT NULL, PRIMARY KEY (a, b));
       CREATE TABLE IF NOT EXISTS tack (nr INTEGER PRIMARY KEY AUTOINCREMENT, till TEXT NOT NULL, fran TEXT NOT NULL, namn TEXT NOT NULL,
         klass TEXT NOT NULL, hjalte TEXT, guld INTEGER NOT NULL, t INTEGER NOT NULL, hamtad INTEGER NOT NULL DEFAULT 0);
-      CREATE INDEX IF NOT EXISTS tack_till ON tack (till, t);`);
+      CREATE INDEX IF NOT EXISTS tack_till ON tack (till, t);
+      CREATE TABLE IF NOT EXISTS rum (nr INTEGER PRIMARY KEY AUTOINCREMENT, vecka TEXT NOT NULL, kod TEXT NOT NULL, data TEXT NOT NULL, t INTEGER NOT NULL, UNIQUE (vecka, kod));
+      CREATE TABLE IF NOT EXISTS rumstj (rum INTEGER NOT NULL, av TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (rum, av));`);
   }
   rader(q, ...a) { return this.sql.exec(q, ...a).toArray(); }
   rad(q, ...a) { return this.rader(q, ...a)[0] || null; }
@@ -463,11 +498,41 @@ export class Hub extends DurableObject {
     if (fran.length) this.sql.exec('UPDATE tack SET hamtad = 1 WHERE till = ? AND hamtad = 0 AND nr <= ?', jag.kod, fran[fran.length - 1].nr);
     return { guld: fran.reduce((a, r) => a + r.guld, 0), fran: fran.map((r) => ({ namn: r.namn, klass: r.klass, guld: r.guld, hjalte: r.hjalte, t: r.t })) };
   }
+  // veckans rum: ett rum per spelare och vecka. Man får ändra sitt rum hela veckan, stjärnorna ligger kvar.
+  rumIn(id, vecka, rum, nu) {
+    const jag = this.jag(id, nu);
+    if (!jag) return { ok: false, fel: 'id' };
+    this.sql.exec('INSERT INTO rum (vecka, kod, data, t) VALUES (?, ?, ?, ?) ON CONFLICT (vecka, kod) DO UPDATE SET data = excluded.data, t = excluded.t', vecka, jag.kod, JSON.stringify(rum), nu);
+    return this.rumLista(id, vecka, nu);
+  }
+  // mitt rum, kompisarnas och högst sex andra (de med minst röster först, så att alla får stjärnor). Andras kod lämnas aldrig ut.
+  rumLista(id, vecka, nu) {
+    const jag = this.jag(id, nu);
+    if (!jag) return { ok: false, fel: 'id' };
+    const Q = `SELECT r.nr, r.kod, r.data, s.namn, (SELECT COUNT(*) FROM rumstj x WHERE x.rum = r.nr) AS roster, (SELECT COALESCE(SUM(n), 0) FROM rumstj x WHERE x.rum = r.nr) AS stj,
+      (SELECT n FROM rumstj x WHERE x.rum = r.nr AND x.av = ?) AS min FROM rum r JOIN spelare s ON s.kod = r.kod WHERE r.vecka = ?`;
+    const ut = (van) => (r) => ({ nr: r.nr, namn: r.namn, van, rum: JSON.parse(r.data), stj: r.stj, roster: r.roster, min: r.min || 0 });
+    const eget = this.rad(Q + ' AND r.kod = ?', jag.kod, vecka, jag.kod);
+    const vanner = this.rader(Q + ' AND r.kod IN (SELECT b FROM vanner WHERE a = ?) ORDER BY r.t DESC LIMIT 30', jag.kod, vecka, jag.kod).map(ut(true));
+    const andra = this.rader(Q + ' AND r.kod <> ? AND r.kod NOT IN (SELECT b FROM vanner WHERE a = ?) ORDER BY min IS NOT NULL, roster, r.t DESC LIMIT 6', jag.kod, vecka, jag.kod, jag.kod).map(ut(false));
+    return { ok: true, vecka, mitt: eget ? ut(false)(eget) : null, rum: [...vanner, ...andra] };
+  }
+  rumStj(id, nr, n, nu) {
+    const jag = this.jag(id, nu);
+    if (!jag) return { ok: false, fel: 'id' };
+    const r = this.rad('SELECT kod FROM rum WHERE nr = ?', nr);
+    if (!r) return { ok: false, fel: 'rum' };
+    if (r.kod === jag.kod) return { ok: false, fel: 'egen' };
+    this.sql.exec('INSERT INTO rumstj (rum, av, n) VALUES (?, ?, ?) ON CONFLICT (rum, av) DO UPDATE SET n = excluded.n', nr, jag.kod, n);
+    return { ok: true };
+  }
   bort(id) {
     const r = this.rad('SELECT kod FROM spelare WHERE id = ?', id);
     if (r) {
       this.sql.exec('DELETE FROM vanner WHERE a = ? OR b = ?', r.kod, r.kod);
       this.sql.exec('DELETE FROM tack WHERE till = ? OR fran = ?', r.kod, r.kod);
+      this.sql.exec('DELETE FROM rumstj WHERE av = ? OR rum IN (SELECT nr FROM rum WHERE kod = ?)', r.kod, r.kod);
+      this.sql.exec('DELETE FROM rum WHERE kod = ?', r.kod);
       this.sql.exec('DELETE FROM spelare WHERE id = ?', id);
     }
     return { ok: true };
@@ -478,6 +543,8 @@ export class Hub extends DurableObject {
     this.sql.exec('DELETE FROM vanner WHERE a IN (SELECT kod FROM spelare WHERE sedd < ?) OR b IN (SELECT kod FROM spelare WHERE sedd < ?)', nu - GLOM, nu - GLOM);
     this.sql.exec('DELETE FROM tack WHERE till IN (SELECT kod FROM spelare WHERE sedd < ?) OR fran IN (SELECT kod FROM spelare WHERE sedd < ?)', nu - GLOM, nu - GLOM);
     this.sql.exec('DELETE FROM spelare WHERE sedd < ?', nu - GLOM);
+    this.sql.exec('DELETE FROM rumstj WHERE rum IN (SELECT nr FROM rum WHERE t < ?)', nu - 21 * DAG);
+    this.sql.exec('DELETE FROM rum WHERE t < ?', nu - 21 * DAG);
     this.sql.exec('DELETE FROM tack WHERE hamtad = 1 AND t < ?', nu - 2 * DAG);
   }
   // kom tillbaka: steg 1 efter 3 dagar utan besök, steg 2 efter 7, steg 3 efter 14, sedan tyst.

@@ -24,6 +24,9 @@ JSON in och ut. CORS släpper in `capacitor://localhost`, `https://makeover.8bit
 | `POST /lana` (oanvänd) | `{ id, hjalte: { namn, klass, niva } \| null }` | `{ ok }` |
 | `POST /tack` (oanvänd) | `{ id, kod, guld, klass, namn }` | `{ ok }` eller `{ ok:false, fel }` |
 | `POST /tack/hamta` (oanvänd) | `{ id }` | `{ guld, fran:[{ namn, klass, guld, hjalte, t }] }` |
+| `POST /rum` | `{ id, vecka, rum: { typ, tapet, golv, mob: { stor, sida, vagg, fram: [sak, stil] } } }` | samma svar som `GET /rum` |
+| `GET /rum?id=&vecka=` | | `{ ok, vecka, mitt, rum:[{ nr, namn, van, rum, stj, roster, min }] }` – kompisarna först, sedan högst sex andra |
+| `POST /rum/stj` | `{ id, nr, n }` (1–3) | `{ ok }` eller `{ ok:false, fel }` |
 | `POST /bort` | `{ id }` | `{ ok }` – tar bort allt om installationen |
 | `GET /v/<kod>` | | landningssida med «Open Home Makeover» → `homemakeover://v/<kod>` + App Store-länk (id 6851409504) |
 | `GET /handelse` | | `{ "id":"none", "start":"2099-12-30", "end":"2099-12-31" }` – ingen händelse i 1.0 (datumen ligger långt fram, så den är aldrig aktiv) |
@@ -91,7 +94,8 @@ Titel «Home Makeover», texten på mottagarens språk (15 språk, se `TEXT` i k
 
 En rad per installation: id, kod, smeknamn, språk, tidszon, pushkod, rang, streak, dagens resultat (dag, antal
 sålda biljetter, tips, ledtrådar, tid), när appen senast hördes av och bokföring för pushen. Plus kompisparen (två
-koder). (Utlånad hjälte och tackrader lagras bara om /lana och /tack används, vilket 1.0 inte gör.) Inget annat: ingen e-post, inget riktigt namn, ingen IP-adress, ingen plats.
+koder). (Utlånad hjälte och tackrader lagras bara om /lana och /tack används, vilket 1.0 inte gör.) Veckans rum (1.0.4): möblernas nycklar och
+stjärnorna, borttagna efter tre veckor. Inget annat: ingen e-post, inget riktigt namn, ingen IP-adress, ingen plats.
 
 En installation som varit tyst i 180 dagar tas bort helt. Hämtade tack tas bort efter två dygn.
 `POST /bort { id }` tar bort allt direkt (även tackraderna åt båda håll).

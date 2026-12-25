@@ -203,6 +203,18 @@ try {
   const a = (await post('/test/skicka', { nyckel, token: tok() })).apple || {};
   check(a.status === 400 && a.reason === 'BadDeviceToken', `Apple godtar nyckeln och JWT:n (svar ${a.status} ${a.reason})`);
 
+  // ---- veckans rum ----
+  { const d = new Date(nu); d.setUTCHours(0, 0, 0, 0); d.setUTCDate(d.getUTCDate() + 3 - (d.getUTCDay() + 6) % 7); const f4 = new Date(Date.UTC(d.getUTCFullYear(), 0, 4)), vecka = `${d.getUTCFullYear()}-W${String(1 + Math.round(((d - f4) / DAG - 3 + (f4.getUTCDay() + 6) % 7) / 7)).padStart(2, '0')}`;
+    const R1 = await ny('Room One', 'sv', TZ_DAG), R2 = await ny('Room Two', 'en', TZ_DAG), R3 = await ny('Room Three', 'en', TZ_DAG); await post('/van', { id: R1.id, kod: R2.kod });
+    const rum = { typ: 'vard', tapet: 2, golv: 1, mob: { stor: ['soffa', 'retro'], sida: ['bokhylla', 'enkel'], vagg: ['tavla', 'kust'], fram: ['matta', 'enkel'] } };
+    const a1 = await post('/rum', { id: R1.id, vecka, rum }), b1 = await post('/rum', { id: R2.id, vecka, rum: { ...rum, tapet: 5 } }); await post('/rum', { id: R3.id, vecka, rum });
+    check(a1.ok && a1.mitt?.rum.mob.stor[0] === 'soffa' && b1.ok, 'veckans rum: skickas in och kommer tillbaka');
+    let l = await get(`/rum?id=${R1.id}&vecka=${vecka}`); const v = l.rum?.find((x) => x.van); check(v?.namn === 'Room Two' && v.rum.tapet === 5 && l.rum.length <= 7 && !JSON.stringify(l).includes(R2.kod) && !JSON.stringify(l).includes(R3.kod), 'veckans rum: kompisens rum först, ingen kod lämnas ut');
+    check((await post('/rum/stj', { id: R1.id, nr: v.nr, n: 2 })).ok && (await post('/rum/stj', { id: R1.id, nr: v.nr, n: 3 })).ok && (await post('/rum/stj', { id: R3.id, nr: v.nr, n: 1 })).ok, 'stjärnor går att ge och ändra');
+    l = await get(`/rum?id=${R2.id}&vecka=${vecka}`); check(l.mitt?.stj === 4 && l.mitt.roster === 2, 'stjärnorna räknas (3 + 1)');
+    check((await post('/rum/stj', { id: R2.id, nr: v.nr, n: 3 })).fel === 'egen' && (await post('/rum/stj', { id: R1.id, nr: v.nr, n: 9 })).fel === 'stj', 'eget rum och fel antal nekas');
+    check((await post('/rum', { id: R1.id, vecka: '2020-W01', rum })).fel === 'vecka' && (await post('/rum', { id: R1.id, vecka, rum: { ...rum, typ: '<b>' } })).fel === 'rum', 'gammal vecka och trasigt rum nekas'); }
+
   // ---- landningssidan och CORS ----
   const ls = await fetch(`${URL_}/v/${A.kod}`), html = await ls.text();
   check(ls.status === 200 && html.includes(`homemakeover://v/${A.kod}`) && html.includes('Open Home Makeover') && html.includes('https://apps.apple.com/app/id6851409504'), 'GET /v/<kod>: landningssida med knappen och App Store-länken');
