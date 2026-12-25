@@ -51,6 +51,20 @@ Il gioco è gratis e senza pubblicità. Gli acquisti sono facoltativi. Ogni casa
 ristrutturare,casa,arredamento,interni,design,mobili,pixel,stanza,restauro,pulire,relax,fai da te
 ```
 
+**What's New**
+```
+Novità nella cittadina sul mare:
+- Il ponte ora porta a un'isola con quattro nuove case, dalla casa galleggiante all'osservatorio
+- Casa del mese: una casa speciale con mobili di stagione
+- Stanza settimanale: arredala e ricevi stelle dagli amici
+- Incarico del giorno: esaudisci un desiderio in più e guadagna meglio
+- Sistema il giardino prima della visita
+- Una seconda mensola con 14 nuovi ricordi
+- Il nuovo Stile Inverno, con neve e brina
+- Prova uno stile in una stanza vera prima di sceglierlo
+- Obiettivi più chiari, nomi su tutti i mobili e nuove animazioni sulla mappa
+```
+
 **Support URL**
 ```
 https://8bitcat.github.io/home-makeover-fix-flip/spel/support.html

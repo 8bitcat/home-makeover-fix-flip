@@ -51,6 +51,20 @@ The game is free to play, without ads. Purchases are optional. Every house, tool
 renovation,house,design,flipper,interior,decor,room,cozy,pixel,restore,tycoon,furniture,repair,clean
 ```
 
+**What's New**
+```
+New in the little town by the sea:
+- The bridge now leads to an island with four new houses, from the houseboat to the observatory
+- House of the month: a special house with seasonal furniture
+- Room of the week: furnish it and collect stars from your friends
+- Today's order: grant one extra wish and get better paid
+- Get the garden ready before the viewing
+- A second shelf with 14 new keepsakes
+- The new Winter Style, with snow and frost
+- Try a style in a real room before you choose it
+- Clearer goals, names on all furniture and new animations on the map
+```
+
 **Support URL**
 ```
 https://8bitcat.github.io/home-makeover-fix-flip/spel/support.html
@@ -65,11 +79,11 @@ https://8bitcat.github.io/home-makeover-fix-flip/
 ```
 Home Makeover: Fix & Flip is a single-player renovation game in pixel art, made by one developer (8bitcat). All graphics are drawn in my own code and are original.
 
-1. What the app is: the player buys run-down houses in a small seaside town, cleans and repairs each room in short hands-on mini-games, decorates for a buyer with wishes and sells the house (12 levels, 7 house types).
+1. What the app is: the player buys run-down houses in a small seaside town, cleans and repairs each room in short hands-on mini-games, decorates for a buyer with wishes and sells the house (16 levels, 11 house types).
 2. How to test: no account and no login. Start the app and follow the guide (about three minutes, it can be skipped). Tap the boathouse, drag to clean the room, tap the broken spot to repair it, choose wallpaper, floor and furniture, then sell the house.
 3. Bids: a house for sale gets higher bids over time. It can be sold at any moment, waiting is never required.
-4. In-app purchases: tap Shop at the top right of the map (it appears after the guide). All purchases are listed there. The Starter Pack is offered from the third session after the first sale, for 72 hours. Restore purchases is at the bottom of the same sheet and in the menu. There are no loot boxes and no ads.
-5. External services: my own server makeover.8bitcat.io (optional friend codes, gifts and push notifications), stats.8bitcat.io (my own anonymous game statistics) and appar.8bitcat.io (the list of my other games). No third-party SDK, no tracking, no AI features.
+4. In-app purchases: tap Shop at the top right of the map (it appears after the guide). All purchases are listed there. The Starter Pack is offered from the third session after the first sale, for 72 hours. New in this version: the non-consumable Winter Style, listed in the Shop and on the Winter card under Styles. Restore purchases is at the bottom of the same sheet and in the menu. There are no loot boxes and no ads.
+5. External services: my own server makeover.8bitcat.io (optional friend codes, gifts, push notifications and the Room of the week, where friends see which furniture was chosen and can give stars; there is no text, name or picture input), stats.8bitcat.io (my own anonymous game statistics) and appar.8bitcat.io (the list of my other games). No third-party SDK, no tracking, no AI features.
 6. The game is the same in all regions. It is not in a regulated industry and contains no third-party material.
 
 Notifications are optional: the game asks with its own prompt after the second sale, and they can be turned off under Menu.

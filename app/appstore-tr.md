@@ -51,6 +51,20 @@ Oyun ücretsiz oynanır ve reklamsızdır. Satın almalar isteğe bağlıdır. H
 tadilat,tasarım,iç mimari,mobilya,oda,piksel,tamir,temizlik,emlak,boya,dekorasyon,villa,bahçe,rahat
 ```
 
+**What's New**
+```
+Deniz kenarındaki küçük kasabada yenilikler:
+- Köprü artık dört yeni evin olduğu bir adaya gidiyor: yüzen evden gözlemevine
+- Ayın evi: mevsim mobilyalarıyla özel bir ev
+- Haftanın odası: döşe ve arkadaşlarından yıldız topla
+- Günün siparişi: fazladan bir dileği yerine getir, daha çok kazan
+- Ev gösteriminden önce bahçeyi hazırla
+- 14 yeni hatıra için ikinci bir raf
+- Kar ve buzla yeni Kış Tarzı
+- Bir tarzı seçmeden önce gerçek bir odada dene
+- Daha açık hedefler, tüm mobilyalarda isimler ve haritada yeni animasyonlar
+```
+
 **Support URL**
 ```
 https://8bitcat.github.io/home-makeover-fix-flip/spel/support.html

@@ -51,6 +51,20 @@ Das Spiel ist gratis und ohne Werbung. Käufe sind freiwillig. Jedes Haus, jedes
 renovierung,design,deko,möbel,zimmer,wohnung,villa,reparieren,putzen,gemütlich,pixel,bauen,verkaufen
 ```
 
+**What's New**
+```
+Neu in der kleinen Stadt am Meer:
+- Die Brücke führt jetzt zu einer Insel mit vier neuen Häusern, vom Hausboot bis zur Sternwarte
+- Haus des Monats: ein besonderes Haus mit Möbeln der Jahreszeit
+- Raum der Woche: Richte ihn ein und sammle Sterne von Freunden
+- Auftrag des Tages: Erfülle einen Extrawunsch und verdiene mehr
+- Mach den Garten vor der Besichtigung schön
+- Ein zweites Regal mit 14 neuen Andenken
+- Der neue Winterstil mit Schnee und Frost
+- Probiere einen Stil in einem echten Raum aus, bevor du ihn wählst
+- Klarere Ziele, Namen für alle Möbel und neue Animationen auf der Karte
+```
+
 **Support URL**
 ```
 https://8bitcat.github.io/home-makeover-fix-flip/spel/support.html

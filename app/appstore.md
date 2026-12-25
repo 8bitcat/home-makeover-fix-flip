@@ -51,6 +51,20 @@ Spelet är gratis och utan annonser. Köpen är frivilliga. Alla hus, verktyg oc
 renovera,inredning,möbler,design,rum,hem,bygga,pixel,mysigt,städa,laga,tapet,måla,fixa,stad
 ```
 
+**What's New**
+```
+Nytt i den lilla staden vid havet:
+- Bron går nu till en ö med fyra nya hus, från husbåten till observatoriet
+- Månadens hus: ett eget hus med årstidens möbler
+- Veckans rum: inred det och få stjärnor av dina kompisar
+- Dagens beställning: uppfyll en extra önskan och få bättre betalt
+- Gör trädgården fin före visningen
+- En andra hylla med 14 nya minnessaker
+- Den nya Vinterstilen, med snö och frost
+- Prova en stil i ett riktigt rum innan du väljer den
+- Tydligare mål, namn på alla möbler och nya animationer på kartan
+```
+
 **Support URL**
 ```
 https://8bitcat.github.io/home-makeover-fix-flip/spel/support.html

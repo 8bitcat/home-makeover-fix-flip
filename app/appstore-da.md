@@ -51,6 +51,20 @@ Spillet er gratis at spille og uden reklamer. Køb er valgfrie. Alle huse, alt v
 renovering,bolig,indretning,design,møbler,værelse,hygge,pixel,reparer,rengøring,villa,byg,hjem,male
 ```
 
+**What's New**
+```
+Nyt i den lille by ved havet:
+- Broen fører nu til en ø med fire nye huse, fra husbåden til observatoriet
+- Månedens hus: et særligt hus med årstidens møbler
+- Ugens rum: indret det og få stjerner af dine venner
+- Dagens bestilling: opfyld et ekstra ønske og få bedre betaling
+- Gør haven fin før fremvisningen
+- En hylde mere med 14 nye minder
+- Den nye Vinterstil med sne og frost
+- Prøv en stil i et rigtigt rum, før du vælger den
+- Tydeligere mål, navne på alle møbler og nye animationer på kortet
+```
+
 **Support URL**
 ```
 https://8bitcat.github.io/home-makeover-fix-flip/spel/support.html

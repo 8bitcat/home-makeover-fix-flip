@@ -51,6 +51,20 @@ De game is gratis te spelen, zonder reclame. Aankopen zijn optioneel. Elk huis, 
 renovatie,verbouwen,interieur,design,meubels,kamer,klussen,schoonmaken,gezellig,pixel,villa,verkopen
 ```
 
+**What's New**
+```
+Nieuw in het stadje aan zee:
+- De brug leidt nu naar een eiland met vier nieuwe huizen, van de woonboot tot de sterrenwacht
+- Huis van de maand: een bijzonder huis met meubels van het seizoen
+- Kamer van de week: richt hem in en krijg sterren van je vrienden
+- Opdracht van vandaag: vervul een extra wens en verdien meer
+- Maak de tuin mooi voor de bezichtiging
+- Een tweede plank met 14 nieuwe aandenkens
+- De nieuwe Winterstijl, met sneeuw en rijp
+- Probeer een stijl in een echte kamer voordat je kiest
+- Duidelijkere doelen, namen bij alle meubels en nieuwe animaties op de kaart
+```
+
 **Support URL**
 ```
 https://8bitcat.github.io/home-makeover-fix-flip/spel/support.html

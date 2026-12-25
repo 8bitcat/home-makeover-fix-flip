@@ -51,6 +51,20 @@ Gra jest darmowa i bez reklam. Zakupy są opcjonalne. Każdy dom, narzędzie i s
 remont,dom,wnętrza,meble,projektowanie,pokój,piksele,dekorowanie,naprawa,sprzątanie,budowa,relaks
 ```
 
+**What's New**
+```
+Nowości w miasteczku nad morzem:
+- Most prowadzi teraz na wyspę z czterema nowymi domami, od barki po obserwatorium
+- Dom miesiąca: wyjątkowy dom z meblami na daną porę roku
+- Pokój tygodnia: urządź go i zbieraj gwiazdki od znajomych
+- Zlecenie dnia: spełnij dodatkowe życzenie i zarób więcej
+- Przygotuj ogród przed prezentacją domu
+- Druga półka z 14 nowymi pamiątkami
+- Nowy Styl zimowy, ze śniegiem i szronem
+- Wypróbuj styl w prawdziwym pokoju, zanim go wybierzesz
+- Czytelniejsze cele, nazwy wszystkich mebli i nowe animacje na mapie
+```
+
 **Support URL**
 ```
 https://8bitcat.github.io/home-makeover-fix-flip/spel/support.html

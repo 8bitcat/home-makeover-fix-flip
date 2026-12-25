@@ -51,6 +51,20 @@ Permainan ini percuma untuk dimainkan, tanpa iklan. Pembelian adalah pilihan. Se
 ubah suai,reka bentuk,dalaman,dekorasi,bilik,perabot,piksel,santai,hartanah,kemas,cat,vila,pekan
 ```
 
+**What's New**
+```
+Yang baharu di pekan kecil tepi laut:
+- Jambatan kini menuju ke pulau dengan empat rumah baharu, dari rumah bot hingga balai cerap
+- Rumah bulan ini: rumah istimewa dengan perabot mengikut musim
+- Bilik minggu ini: hiaskannya dan dapatkan bintang daripada rakan
+- Tempahan hari ini: tunaikan satu hajat tambahan dan dapat bayaran lebih
+- Kemaskan taman sebelum rumah ditunjukkan
+- Rak kedua dengan 14 cenderamata baharu
+- Gaya Musim Sejuk yang baharu, dengan salji dan fros
+- Cuba satu gaya di bilik sebenar sebelum awak memilihnya
+- Matlamat lebih jelas, nama pada semua perabot dan animasi baharu di peta
+```
+
 **Support URL**
 ```
 https://8bitcat.github.io/home-makeover-fix-flip/spel/support.html

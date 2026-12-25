@@ -16,7 +16,7 @@ const HAR = path.dirname(fileURLToPath(import.meta.url)), STORE = path.join(HAR,
 const ISS = '08e19ca3-bbeb-4a09-8096-06f1e3eb6e4b', KID = '94H7H2CY53', APP = '6851409504';   // Home Makeover: Fix & Flip
 const KEYFILE = 'C:/Users/palss/Downloads/AuthKey_94H7H2CY53.p8';
 const BILD = path.join(STORE, 'iap', 'granskning.jpg');   // butiken i spelet, iPhone 1242×2208 (spelsessionen tar den)
-const REVIEW = 'Open the game, play or skip the guide and tap Shop at the top right of the map. All purchases are listed there with their prices and are delivered at once; coins are shown at the top of the screen. Coin Pouch and Coin Chest are consumable. Starter Pack, Style Pack, Pro Tools and The Whole Workshop are non-consumable and come back with "Restore purchases" at the bottom of the same sheet. The Starter Pack is offered for 72 hours from the third session, after the first sale. No loot boxes, no ads, no account.';
+const REVIEW = 'Open the game, play or skip the guide and tap Shop at the top right of the map. All purchases are listed there with their prices and are delivered at once; coins are shown at the top of the screen. Coin Pouch and Coin Chest are consumable. Starter Pack, Style Pack, Winter Style, Pro Tools and The Whole Workshop are non-consumable and come back with "Restore purchases" at the bottom of the same sheet. The Starter Pack is offered for 72 hours from the third session, after the first sale. The Winter Style is also shown under Styles at the bottom of the map, on the Winter card; it can also be earned with coins in the game. No loot boxes, no ads, no account.';
 const key = fs.readFileSync(KEYFILE, 'utf8');
 const b64 = (o) => Buffer.from(typeof o === 'string' ? o : JSON.stringify(o)).toString('base64url');
 function jwt() {
@@ -46,6 +46,7 @@ const PRODUKTER = [
   { sku: PFX + 'pase', typ: 'CONSUMABLE', usd: 0.99, loc: { 'en-US': ['Coin Pouch', '5,000 coins for tools and furniture'], sv: ['Myntpåse', '5 000 mynt till verktyg och möbler'] } },
   { sku: PFX + 'startpaket', typ: 'NON_CONSUMABLE', usd: 2.99, loc: { 'en-US': ['Starter Pack', 'Golden broom, Retro style and 5,000 coins'], sv: ['Startpaket', 'Guldkvast, stilen Retro och 5 000 mynt'] } },
   { sku: PFX + 'stilpaket', typ: 'NON_CONSUMABLE', usd: 3.99, loc: { 'en-US': ['Style Pack', 'The styles Nordic, Country and Coastal'], sv: ['Stilpaket', 'Stilarna Nordisk, Lantlig och Kust'] } },
+  { sku: PFX + 'stilvinter', typ: 'NON_CONSUMABLE', usd: 1.99, bild: 'granskning-vinter.jpg', loc: { 'en-US': ['Winter Style', 'All furniture with snow and frost, forever'], sv: ['Vinterstilen', 'Alla möbler med snö och frost, för alltid'] } },
   { sku: PFX + 'proffs', typ: 'NON_CONSUMABLE', usd: 5.99, loc: { 'en-US': ['Pro Tools', 'Repairs take half the time, forever'], sv: ['Proffsverktyg', 'Reparationer på halva tiden, för alltid'] } },
   { sku: PFX + 'kista', typ: 'CONSUMABLE', usd: 9.99, loc: { 'en-US': ['Coin Chest', '60,000 coins for houses and styles'], sv: ['Myntkista', '60 000 mynt till hus och stilar'] } },
   { sku: PFX + 'allt', typ: 'NON_CONSUMABLE', usd: 24.99, loc: { 'en-US': ['The Whole Workshop', 'All 7 styles, Pro Tools and 100,000 coins'], sv: ['Hela verkstaden', 'Alla 7 stilar, Proffsverktyg, 100 000 mynt'] } },

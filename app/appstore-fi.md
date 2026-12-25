@@ -51,6 +51,20 @@ Peli on ilmainen eikä siinä ole mainoksia. Ostot ovat vapaaehtoisia. Jokaisen 
 remontti,sisustus,huonekalut,huone,koti,kodikas,pikseli,suunnittelu,korjaus,siivous,rakennus,mökki
 ```
 
+**What's New**
+```
+Uutta pienessä merenrantakaupungissa:
+- Silta vie nyt saarelle, jossa on neljä uutta taloa asuntolaivasta tähtitorniin
+- Kuukauden talo: oma talo ja vuodenajan huonekalut
+- Viikon huone: sisusta se ja saa tähtiä kavereilta
+- Päivän tilaus: toteuta yksi lisätoive ja saat paremman hinnan
+- Laita puutarha kuntoon ennen näyttöä
+- Toinen hylly ja 14 uutta muistoesinettä
+- Uusi Talvityyli, lunta ja kuuraa
+- Kokeile tyyliä oikeassa huoneessa ennen kuin valitset sen
+- Selkeämmät tavoitteet, nimet kaikissa huonekaluissa ja uusia animaatioita kartalla
+```
+
 **Support URL**
 ```
 https://8bitcat.github.io/home-makeover-fix-flip/spel/support.html

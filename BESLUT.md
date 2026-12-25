@@ -104,3 +104,11 @@ Alla 28 förslag är valda. Ordning: 1.0.2 = UX, spelmoment, animationer, p1, p2
 - **s4** Trädgården: tre korta moment före visningen (gräs, staket, blommor). Frivilligt, ger 6 % mer betalt. Från nivå 3.
 - **Balansen**, `krav.mjs homemakeover` 25 dec 20:51 UTC: «I BALANS: Home Makeover: Fix & Flip – 17 av 20 mål klaras», 3 är inte aktuella, 0 missar.
 - **Prov:** det nya provet `manad` på 15 språk, menyer på 15 språk och hela sviten. 639 texter på 15 språk.
+
+## 1.0.4 – Ön, veckans rum och årstidsstilarna (25 dec 2026)
+- **s5** Bron går till en ö med fyra nya hus: husbåten, växthuset, kvarnen och observatoriet, nivå 13–16 (75 000, 110 000, 160 000 och 235 000 mynt). Spelet har nu 16 nivåer. Mästarstjärnorna räknas som förut för den som redan har dem.
+- **s6** Veckans rum: ett nytt tema varje måndag, samma för alla. Man inreder rummet, får 15 % i gåva och ser kompisarnas rum. Kompisarna ger stjärnor. Finns från nivå 3. Servern sparar bara vilka möbler som valts, ingen text och ingen bild.
+- **p5** Vinterstilen: 90 000 mynt på nivå 10, eller som köp för $1.99 (mitt val: samma nivå som de andra småköpen). Köpet visas först när App Store svarar med ett pris, alltså när Apple har godkänt det. Våren, sommaren och hösten är ritade och släpps 1 mars, 1 juni och 1 september 2027. «Hela verkstaden» ger alla stilar, även till den som redan har köpt den.
+- **Rättat:** i «Mitt eget hus» gick det inte att trycka på en annan plats i rummet. Felet fanns sedan 1.0.
+- **Balansen**, `krav.mjs homemakeover` 25 dec 21:37 UTC: «I BALANS: Home Makeover: Fix & Flip – 18 av 21 mål klaras», 3 är inte aktuella, 0 missar. Mätperioden är ändrad från 30 till 60 dagar, eftersom allt nu är upplåst dag 51 (förut dag 27).
+- **Prov:** det nya provet `vecka` på 15 språk, menyer på 15 språk och hela sviten. 681 texter på 15 språk. Köpprovet 6 av 6.

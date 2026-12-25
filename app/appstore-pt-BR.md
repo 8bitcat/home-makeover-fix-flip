@@ -51,6 +51,20 @@ O jogo é grátis e sem anúncios. As compras são opcionais. Dá para conseguir
 reforma,decoração,design,interiores,móveis,pixel,aconchegante,quarto,restaurar,limpar,obra,relaxante
 ```
 
+**What's New**
+```
+Novidades na cidadezinha à beira-mar:
+- A ponte agora leva a uma ilha com quatro casas novas, da casa flutuante ao observatório
+- Casa do mês: uma casa especial com móveis da estação
+- Cômodo da semana: decore e receba estrelas dos amigos
+- Encomenda do dia: realize um desejo extra e ganhe mais
+- Arrume o jardim antes da visita
+- Uma segunda prateleira com 14 lembranças novas
+- O novo Estilo Inverno, com neve e geada
+- Experimente um estilo em um cômodo de verdade antes de escolher
+- Metas mais claras, nomes em todos os móveis e novas animações no mapa
+```
+
 **Support URL**
 ```
 https://8bitcat.github.io/home-makeover-fix-flip/spel/support.html

@@ -51,6 +51,20 @@ Game ini gratis dimainkan, tanpa iklan. Pembelian bersifat opsional. Setiap ruma
 desain,interior,dekorasi,kamar,perabot,piksel,santai,bangun,properti,bersih,perbaiki,cat,vila,kota
 ```
 
+**What's New**
+```
+Yang baru di kota kecil tepi laut:
+- Jembatan kini menuju pulau dengan empat rumah baru, dari rumah perahu sampai observatorium
+- Rumah bulan ini: rumah istimewa dengan perabot sesuai musim
+- Ruang minggu ini: tata ruangnya dan dapatkan bintang dari teman
+- Pesanan hari ini: penuhi satu keinginan tambahan dan dapatkan bayaran lebih
+- Rapikan taman sebelum rumah diperlihatkan
+- Rak kedua dengan 14 kenang-kenangan baru
+- Gaya Musim Dingin yang baru, dengan salju dan embun beku
+- Coba sebuah gaya di ruangan sungguhan sebelum memilihnya
+- Tujuan lebih jelas, nama di semua perabot, dan animasi baru di peta
+```
+
 **Support URL**
 ```
 https://8bitcat.github.io/home-makeover-fix-flip/spel/support.html
