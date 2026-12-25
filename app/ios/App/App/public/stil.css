@@ -59,3 +59,4 @@ input.kod { width: 100%; height: 48px; border: 8px solid transparent; border-ima
 .kron { display: flex; align-items: center; justify-content: center; gap: 4px; }
 .reglage { image-rendering: pixelated; touch-action: pan-y; display: block; } .foreefter { justify-content: space-between; padding: 0 8px; }
 .vara.m { padding-top: 4px; } .vara.m .kn { margin-top: 8px; } [data-ruta="butik"] .kropp { gap: 6px; }
+[data-ruta="stilar"] .li h3 { font-size: 18px; } [data-ruta="stilar"] .li .kn { padding-left: 2px; padding-right: 2px; }
