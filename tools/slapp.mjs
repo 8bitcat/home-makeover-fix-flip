@@ -10,7 +10,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const [V, title = ''] = process.argv.slice(2);
 if (!/^\d+\.\d+\.\d+$/.test(V || '')) { console.log('använd: node tools/slapp.mjs 1.0.1 "Vad som är nytt"'); process.exit(1); }
 // spärr: finns spelet inte i App Store än ligger 1.0 hos App Review, och då får inget släppas
-const butik = await fetch('https://itunes.apple.com/lookup?id=6851409504&country=se').then((r) => r.json());
+const butik = await fetch('https://itunes.apple.com/lookup?id=6851409504&country=se&t=' + Date.now()).then((r) => r.json());
 if (!butik.resultCount) { console.log('STOPP: 1.0 är inte ute i App Store än. Släpp när den är READY_FOR_SALE.'); process.exit(1); }
 const cfgF = path.join(ROOT, 'spel', 'js', 'config.js');
 fs.writeFileSync(cfgF, fs.readFileSync(cfgF, 'utf8').replace(/export const VERSION = '[^']*';/, `export const VERSION = '${V}';`));
