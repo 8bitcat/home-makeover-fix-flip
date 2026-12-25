@@ -73,3 +73,26 @@ och med Safaris motor (`WEBKIT=1`).
 - **25 dec 2026:** 1.0 godkänd och ute (READY_FOR_SALE). Självuppdateringen 1.0.1 släppt samma kväll: ljud gjort i kod och två rättningar. Släppskriptets spärr frågar nu App Store utan cache.
 - **25 dec 2026:** Apprapporten beställd i tornet.
 - **25 dec 2026:** Apprapporten klar: https://kingensdator.taildec823.ts.net/rapport/home-makeover-fix-flip/ (28 förslag, 27 som självuppdatering). Ingen kod ändrad. Balans 17 av 20 mål, 0 missar, så inget till balans fixaren. Rapportverktygen: `kontrolltorn/app/rapporter/_verktyg/makeover/` (`sida.py` bygger sidan).
+
+## 1.0.2: rapportvalet, del 1 (25 dec 2026)
+Alla 28 förslag är valda. Ordning: 1.0.2 = UX, spelmoment, animationer, p1, p2, p4 · 1.0.3 = s1–s4 · 1.0.4 = s5, s6, p5 · p3 i App Store Connect.
+- **u1** Hyllan har tre rutor per rad och hela namn på två rader. Alla 14 syns utan att rulla på 390×844.
+- **u2** Raden i verktygsboden blir grön med «Klart!» i stället för ett besked ovanpå den.
+- **u3** En mätare på kartan: stjärnan med nivån sitter ihop med nästa mål. Stapeln är gul när målet är mynt.
+- **u4** Klart sitter uppe till höger i panelen.
+- **u5** Önskemålen och möblerna har namn. Rummet glider upp när saken längst fram väljs, så att panelen inte skymmer den.
+- **u6** Verktygen säger vad de gör. Skrapans nivå 2 och 4 gjorde ingenting förut, nu når skrapan längre. Priserna är oförändrade.
+- **u7** «Återställ köp» i menyn återställer direkt och svarar.
+- **u8** Rubriken är alltid «Sålt!» och minnessaken har en egen rad.
+- **m1** «Byt något i rummet» bredvid Nästa rum, med vad som saknas på listan.
+- **m2** Guiden visar den hemliga drömmen i första husets sista rum.
+- **m3** Tipsen står i panelen under rummet.
+- **a1** Huset byggs om på kartan: tak, fönster, färg och skylt. Snabbare andra gången samma hus säljs.
+- **a2** Köparen går fram till varje sak på visningen.
+- **a3** Folket går till olika platser och håller avstånd.
+- **a4, a5, a6** Ny stil faller ner, nivårutan har stjärna och ljus, köpt hus visar nyckeln.
+- **p1** En stil går att prova i ett helt rum före köpet. Provet är gratis.
+- **p2** Proffsverktyg erbjuds en enda gång, efter minst 10 reparationer och från pass 3. Högst ett erbjudande per pass gäller alla erbjudanden.
+- **p4** Nya händelser: `erbjudande_nej`, `rum_klart`, `forsta_lagning`, `stjarnor_1–3`, `drom_hittad`, `stil_provad`.
+- **Balansen**, `krav.mjs homemakeover` 25 dec: «I BALANS: Home Makeover: Fix & Flip – 17 av 20 mål klaras», 3 är inte aktuella, 0 missar.
+- **Prov:** guide, hoppa, omstart, köp, köpskydd, spela, det nya och menyer på 15 språk i tre telefoner. 0 fel.
