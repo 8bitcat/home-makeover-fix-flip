@@ -5,31 +5,18 @@ integritet, support och senare version.json). Server: egna servern sedan 24 dec 
 Koncept, balansplan, köpplan och funktionsplan: `KONCEPT.md`. Alla val och K1–K27-kontrollen: `BESLUT.md`.
 
 ## Läget nu
-**Kontrollerat 25 dec 2026: 1.0 (bygge 2) är WAITING_FOR_REVIEW hos Apple, inskick 82f27bf3. Den släpps direkt efter godkännande.**
-- **Väntar på:** bara Apple. Inget jobb, ingen vakt och ingen loop körs i sessionen.
-- **Bygge 3** (24 dec, samma version 1.0) är IN_BETA_TESTING och Carl står som INSTALLED. Det är byggt efter rättningen 5bca98c: huset låser sig
-  inte om appen stängs under visningen, och guidens ruta täcker inte dammet. Bygge 3 är bara för TestFlight. Koppla inte om bygget i granskningen.
-- **Balansen:** I BALANS, 17 av 20 mål och 3 inte aktuella (mätt 24 dec, samma kod som i `spel/js` nu).
-- **Git:** main ligger före origin (5bca98c, 8e48feb och överlämningen är inte pushade). `slapp.mjs` pushar dem.
-  Fem ändrade filer i `app/ios/App/App/public/` är inte committade. Spelfilerna där är lika med `spel/`, de kommer från bygge 3, och `slapp.mjs` tar med dem.
+**25 dec 2026: 1.0 (bygge 2) är ute i App Store i 174 länder (inte Kina), och självuppdateringen 1.0.1 är släppt.**
+- **1.0.1:** all musik och alla effekter gjorda i kod (0 ljudfiler i paketet) och rättningarna 5bca98c: huset låser sig inte om appen stängs under
+  visningen, och guidens ruta täcker inte dammet. `version.json` på Pages svarar 1.0.1 och paketets kontrollsumma stämmer.
+  Den som hämtar 1.0 hör AI-ljuden tills uppdateringen har laddats ner och spelet har startats om.
+- **Prov före släppet:** guide, hoppa, kop och spela, 63 prov och 0 fel. I BALANS, 17 av 20 mål och 3 inte aktuella. Köpskyddet och mätningen är med.
+- **Bygge 3** i TestFlight har samma rättningar. Carl står som INSTALLED.
+- **Inte kontrollerat:** att uppdateringen byts in på en riktig iPhone, och ett riktigt köp.
 - Hela spelet är omritat i Drömgården-stilen med Opus 5.6. Före och efter: https://kingensdator.taildec823.ts.net/rapport/home-makeover-fix-flip-omritning/
-- Bygge 1 (05:16) saknar köpskyddet och det egna ljudsystemet. Använd det inte.
-- Butiksbilderna, köpens granskningsbild och appikonen byttes till den nya grafiken 24 dec. Spelet har inget Game Center.
-- Självuppdateringen är förberedd (`node tools/slapp.mjs 1.0.1 "…"`), men får köras först när 1.0 är ute. `version.json` skapas av första släppet.
-- Ett riktigt köp i TestFlight är inte gjort. Köpen är provade mot en låtsad App Store (köpkollen 6 av 6).
 
 ## NÄSTA STEG
-**A. Beställ apprapporten.** Den skulle beställas när Carl hade tackat ja till TestFlight, och det har han nu gjort. I tornets rapportmapp finns
-bara omritningssidan. Kolla först att ingen rapport redan är beställd (`POST /api/rapport`, se appstore.md). Den hindrar inte släppet.
-
-**B. Släpp 1.0.1 direkt när 1.0 är godkänd.** Den innehåller nytt ljud och rättningen 5bca98c.
-Bygge 2 hos Apple innehåller 32 AI-ljud (musik och effekter) som Carl inte har lyssnat på. Inskicket rörs inte. 1.0.1 har allt ljud gjort i kod.
-1. När 1.0 är READY_FOR_SALE (läget: `node asc/asc-app.mjs koll`): `node tools/slapp.mjs 1.0.1 "Ny musik och nya ljud"`.
-   Skriptet säger STOPP så länge spelet inte finns i App Store. Det kan dröja en stund efter godkännandet, så försök då igen.
-2. Kolla att det står «0 ljudfiler» i utskriften och att https://8bitcat.github.io/home-makeover-fix-flip/version.json svarar med 1.0.1.
-- Koden är klar på main, och paketet är provbyggt: 48 filer, 0 ljudfiler.
-- AI-filerna är sparade i `ljud-ej-godkant/`, som inte byggs med. `app/build.mjs` stoppar bygget om en ljudfil följer med, så nästa appversion är också utan dem.
-- Fråga inte Carl om AI-ljudet, frågan är lagd åt sidan.
+**Apprapporten** beställs i tornet 25 dec, efter släppet av 1.0.1. Förslagen byggs sedan som nästa självuppdatering: `node tools/slapp.mjs 1.0.2 "…"`.
+- AI-ljuden ligger i `ljud-ej-godkant/`, som inte byggs med. `app/build.mjs` stoppar bygget om en ljudfil följer med. Fråga inte Carl om AI-ljudet.
 
 ## Så här gör man
 - **Bygga:** `node D:/GamesProjects/kontrolltorn/app/jobb/jobb.mjs ny --ko bygg …`, sedan `kor <jobb> -- wsl.exe -d Ubuntu -- bash
@@ -50,6 +37,7 @@ Bygge 2 hos Apple innehåller 32 AI-ljud (musik och effekter) som Carl inte har 
 ## Fällor
 - **Redigera `spel/`, aldrig `app/www/`**, som är byggets kopia.
 - **`&` i appnamnet:** `forbered.sh` gör om det till `&amp;` för Info.plist. Under ikonen står bara «Home Makeover».
+- **Pushen i `slapp.mjs`** kan ta över en minut. Kolla `git ls-remote origin` innan du kör något igen.
 - **429 från Apple:** nyckeln delas av alla spel. Verktygen väntar och fortsätter själva, så döda dem inte.
 - **Typsnittet Jersey10** saknar tecken som ± ★ ▼. Rita dem som ikoner.
 - **Inte provat:** spelet på en riktig iPhone, ljuden med öronen och texterna av någon som har språken som modersmål.

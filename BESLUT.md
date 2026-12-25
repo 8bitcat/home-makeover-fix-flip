@@ -70,3 +70,5 @@ och med Safaris motor (`WEBKIT=1`).
 ## Inskicket
 - **24 dec 2026 05:50:** 1.0 (bygge 2) skickad till App Review med alla sex köpen, inskick 82f27bf3. WAITING_FOR_REVIEW, släpps direkt efter godkännande, 174 länder (inte Kina).
 - **Apprapporten** beställs i tornet när Carl har tackat ja till TestFlight (läget var INVITED vid inskicket).
+- **25 dec 2026:** 1.0 godkänd och ute (READY_FOR_SALE). Självuppdateringen 1.0.1 släppt samma kväll: ljud gjort i kod och två rättningar. Släppskriptets spärr frågar nu App Store utan cache.
+- **25 dec 2026:** Apprapporten beställd i tornet.
