@@ -1,11 +1,15 @@
 // Firman: husen man köper, rummen man rustar upp, köparna, buden, verktygen och ryktet. Ingen grafik och inget DOM här,
 // så att balansagenten kan spela spelet i Node. Tiden kommer från Date.now() och slumpen från Math.random().
 import * as B from './balans.js';
-import { RUMTYP, KOPARE, SAKER, DROMMAR, FYNDEN, TAPETER, GOLV, HUSRUM, SKADETYP, ONSKEID } from './data.js';
+import { RUMTYP, KOPARE, SAKER, DROMMAR, FYNDEN, TAPETER, GOLV, HUSRUM, SKADETYP, ONSKEID, ARSTID, ARSSAK, MANADER } from './data.js';
 export const PLATSER = ['stor', 'sida', 'vagg', 'fram'];
-const r = Math.random, slump = (a) => a[Math.floor(r() * a.length)], blanda = (a) => { a = [...a]; for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let r = Math.random; const slump = (a) => a[Math.floor(r() * a.length)], blanda = (a) => { a = [...a]; for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+// samma frö ger samma hus för alla spelare
+const fro = (t) => { let a = 2166136261; for(const c of t) a = Math.imul(a ^ c.charCodeAt(0), 16777619); return () => { a = a + 0x6d2b79f5 | 0; let q = Math.imul(a ^ a >>> 15, 1 | a); q = q + Math.imul(q ^ q >>> 7, 61 | q) ^ q; return ((q ^ q >>> 14) >>> 0) / 4294967296; }; };
+// var huset står på kartan
+export const tomt = (h) => h.manad ? 'manad' : h.fynd != null ? 'fynd' : h.typ, vanligt = (h) => h.fynd == null && !h.manad;
 export const nyttSpel = () => ({ v: 1, mynt: 0, tot: 0, rykte: 0, salda: 0, hus: null, salu: [], verktyg: { kvast: 0, sack: 0, skrapa: 0, hammare: 0, skylt: 0 }, stilar: ['enkel'], skatter: [], kopare: [], album: [],
-  oppna: ['sjobod'], fixat: [], agt: {}, tx: [], dag: '', dagar: 0, svit: 0, frys: 1, gava: { n: 0, dag: '' }, fynd: null, hem: [], uppdrag: { dag: '', l: [] }, pass: 0, sist: 0, erb: 0, guide: 0, nr: 1, tips: {} });
+  oppna: ['sjobod'], fixat: [], agt: {}, tx: [], dag: '', dagar: 0, svit: 0, frys: 1, gava: { n: 0, dag: '' }, fynd: null, hem: [], manader: {}, best: null, uppdrag: { dag: '', l: [] }, pass: 0, sist: 0, erb: 0, guide: 0, nr: 1, tips: {} });
 
 export class Firma {
   constructor(sparat, { nu } = {}){ const n = nyttSpel(); this.S = sparat && sparat.v ? { ...n, ...sparat, verktyg: { ...n.verktyg, ...sparat.verktyg } } : n; this.nu = nu || (() => Date.now()); this.lyss = {}; }
@@ -26,7 +30,7 @@ export class Firma {
   forslag(){ const l = B.HUSID.filter((k) => this.niva() >= B.HUS[k].niva && this.S.mynt >= this.pris(k)); return l.filter((k) => !this.S.oppna.includes(k)).pop() || l.pop() || null; }
   mobelKostnad(k){ const H = B.HUS[k]; return Math.round(H.mobel * H.rum * 5.4); }
   ledigKopare(fynd){ const kanda = KOPARE.map((_, i) => i).slice(0, Math.min(KOPARE.length, 2 + this.S.dagar)), upptagna = this.S.salu.map((h) => h.kopare); const nya = kanda.filter((i) => !this.S.kopare.includes(i) && !upptagna.includes(i)); if(nya.length && !fynd) return nya[0]; const l = kanda.filter((i) => !upptagna.includes(i) && i !== this.S.sistKopare); return slump(l.length ? l : kanda); }
-  kopHus(k){ const l = this.husLage(k); if(l !== 'ok') return l; const p = this.pris(k); this.dra(p); this.S.hus = this.nyttHus(k, p); if(!this.S.oppna.includes(k)){ this.S.oppna.push(k); this.sand('nytthus', k); } this.sand('kopt', k, p); return 'ok'; }
+  kopHus(k){ const l = this.husLage(k); if(l !== 'ok') return l; const p = this.pris(k); this.dra(p); this.S.hus = this.nyttHus(k, p); this.taMedBest(); if(!this.S.oppna.includes(k)){ this.S.oppna.push(k); this.sand('nytthus', k); } this.sand('kopt', k, p); return 'ok'; }
   nyttHus(k, pris, fynd = null){
     const H = B.HUS[k], ko = this.ledigKopare(fynd), ut = { id: this.S.nr++, typ: k, pris, lagt: 0, skuld: 0, kopare: ko, i: 0, fynd, stil: KOPARE[ko].stil, rum: [], t: this.nu() };
     const typer = fynd != null ? [FYNDEN[fynd].rum] : HUSRUM[k].map((alt) => Array.isArray(alt) ? slump(alt) : alt);
@@ -42,10 +46,30 @@ export class Firma {
     const K = KOPARE[h.kopare], finns = {}; for(const t of ONSKEID){ finns[t] = 0; for(const x of h.rum){ for(const p of PLATSER) if(x.alt[p].some((s) => SAKER[s].t.includes(t))) finns[t]++; if(TAPETER.some((a) => a.t === t)) finns[t]++; if(GOLV.some((a) => a.t === t)) finns[t]++; } }
     let l = K.vill.filter((t) => finns[t] > 0); for(const t of blanda(ONSKEID)) if(l.length < 3 && !l.includes(t) && finns[t] > 1) l.push(t); l = l.slice(0, 3).map((t) => ({ t, n: Math.max(1, Math.min(h.rum.length + 1, Math.round(finns[t] * .7))) }));
     for(let v = 0; v < 30 && !this.gar(h, l); v++) { const s = l.reduce((a, b) => b.n > a.n ? b : a); if(s.n > 1) s.n--; else break; }
-    h.vill = l; const iRum = (l) => l.flatMap((x) => PLATSER.flatMap((p) => x.alt[p])).filter((s) => DROMMAR[s]), sista = this.S.salda ? [] : iRum(h.rum.slice(-1)), kan = sista.length ? sista : iRum(h.rum);   // i första huset finns drömsaken i sista rummet, där Berit berättar om den
+    h.vill = l; const iRum = (l) => l.flatMap((x) => PLATSER.flatMap((p) => x.alt[p])).filter((s) => DROMMAR[s]), sista = this.S.salda ? [] : iRum(h.rum.slice(-1)), kan = sista.length ? sista : iRum(h.rum);   // i första huset finns drömsaken i sista rummet, där guiden visar den
      h.drom = kan.length ? slump(kan) : null; }
   gar(h, l){ for(let f = 0; f < 40; f++){ const kvar = Object.fromEntries(l.map((o) => [o.t, o.n])); const val = blanda(h.rum.flatMap((x) => [...PLATSER.map((p) => x.alt[p].map((s) => SAKER[s].t)), TAPETER.map((a) => [a.t]), GOLV.map((a) => [a.t])]));
     for(const alt of val){ let b = null, bp = 0; for(const t of alt){ const p = t.reduce((a, q) => a + (kvar[q] > 0 ? 1 + kvar[q] * .1 : 0), 0); if(p > bp){ bp = p; b = t; } } if(b) for(const q of b) if(kvar[q] > 0) kvar[q]--; } if(l.every((o) => kvar[o.t] <= 0)) return true; } return false; }
+  // ---------- månadens hus: samma rum, köpare och möbler för alla ----------
+  manad(){ const d = new Date(this.nu()), m = d.getMonth(); return { id: `${d.getFullYear()}-${String(m + 1).padStart(2, '0')}`, m, ars: ARSTID[m] }; }
+  manadLage(){ const S = this.S; if(S.salda < B.MANAD.efter || this.niva() < B.MANAD.niva) return 'dold'; if(S.manader[this.manad().id]) return 'tagen'; if(S.hus) return 'upptagen'; return S.mynt >= this.manadPris() ? 'ok' : 'mynt'; }
+  manadPris(){ return Math.round(B.HUS[this.basta()].varde * B.MANAD.prisAndel); }
+  kopManad(){ const l = this.manadLage(); if(l !== 'ok') return l; const { id, m, ars } = this.manad(), k = this.basta(), p = this.manadPris(); this.dra(p); const h = this.nyttHus(k, p); h.manad = id; r = fro('hus' + id);
+    try { h.kopare = Math.floor(r() * KOPARE.length); h.stil = KOPARE[h.kopare].stil; const typer = blanda(['vard', 'sov', 'kok', 'atel', 'barn']).slice(0, B.MANAD.rum); h.rum = typer.map((t, i) => { const x = this.nyttRum(t, k, null, i), v = fro(id + i); r = v; x.alt = Object.fromEntries(PLATSER.map((q) => [q, blanda(RUMTYP[t][q]).slice(0, 3)])); for(const [q, sak] of Object.entries(ARSSAK[ars])) if(i ? q !== 'stor' : q !== 'vagg') x.alt[q] = [sak, ...x.alt[q].slice(0, 2)]; return x; }); this.onskelista(h); } finally { r = Math.random; }
+    this.S.hus = h; this.sand('manadkopt', id); return 'ok'; }
+  // årstidens saker får man också till sitt eget hus när månadens hus är klart
+  hemAlt(x, p){ const egna = [...new Set(Object.keys(this.S.manader).map((id) => ARSSAK[ARSTID[+id.slice(5) - 1]][p]).filter(Boolean))]; return [...egna, ...RUMTYP[x.typ][p]]; }
+  // ---------- dagens beställning ----------
+  nyBest(){ const S = this.S, l = ['farg', 'onske', 'budget'], st = S.stilar.filter((s) => s !== 'enkel'); if(st.length) l.push('stil'); const t = slump(l); return { t, v: t === 'farg' ? Math.floor(r() * TAPETER.length) : t === 'stil' ? slump(st) : t === 'onske' ? slump(ONSKEID) : 0, tagen: 0, hus: 0 }; }
+  taBest(){ const b = this.S.best; if(!b || b.tagen) return false; b.tagen = 1; this.sand('besttagen', b.t); return true; }
+  taMedBest(){ const b = this.S.best, h = this.S.hus; if(!b || !b.tagen || b.hus) return; b.hus = h.id; h.best = { t: b.t, v: b.v, n: 1 };
+    if(b.t === 'farg') h.best.n = h.rum.length; else if(b.t === 'stil') h.best.n = h.rum.length * 4; else if(b.t === 'budget') h.best.n = Math.ceil(h.rum.reduce((a, x) => a + 2 * this.fargPris() + PLATSER.reduce((c, p) => c + Math.min(...x.alt[p].map((s) => this.sakPris(s, 'enkel'))), 0), 0) * B.BEST.luft / 10) * 10;
+    else { // tre saker med samma ikon: finns de inte i huset byts ett av de tre valen ut
+      const har = (x, p) => x.alt[p].some((s) => SAKER[s].t.includes(b.v)), pl = h.rum.flatMap((x) => PLATSER.map((p) => [x, p])); let n = pl.filter(([x, p]) => har(x, p)).length; for(const [x, p] of pl){ if(n >= 3) break; const ny = !har(x, p) && RUMTYP[x.typ][p].find((s) => SAKER[s].t.includes(b.v)); if(ny){ x.alt[p][2] = ny; n++; } } h.best.n = Math.max(1, Math.min(3, n)); this.onskelista(h); } }
+  bestLage(h = this.S.hus){ const b = h?.best; if(!b) return null; const mob = h.rum.flatMap((x) => Object.values(x.mob)); let har = 0; if(b.t === 'farg') har = h.rum.filter((x) => x.tapet === b.v).length; else if(b.t === 'stil') har = mob.filter((m) => m[1] === b.v).length; else if(b.t === 'onske') har = Math.min(b.n, mob.filter((m) => SAKER[m[0]].t.includes(b.v)).length); else return { ...b, har: h.lagt, ok: h.lagt <= b.n && h.rum.every((x) => this.moblerat(x)), over: h.lagt > b.n }; return { ...b, har, ok: har >= b.n }; }
+  // ---------- trädgården: frivillig, före visningen ----------
+  kanTradgard(h = this.S.hus){ return !!h && !h.tradgard && this.S.salda > 0 && this.niva() >= B.TRADGARD.niva && h.i === h.rum.length - 1; }
+  tradgardKlar(){ if(!this.kanTradgard()) return false; this.S.hus.tradgard = 1; this.sand('tradgard'); return true; }
   // hur många av varje önskemål huset har nu
   uppfyllt(h = this.S.hus){ const har = {}; const plus = (t) => { har[t] = (har[t] || 0) + 1; }; for(const x of h.rum){ for(const p of PLATSER) if(x.mob[p]) SAKER[x.mob[p][0]].t.forEach(plus); if(x.tapet != null) plus(TAPETER[x.tapet].t); if(x.golv != null) plus(GOLV[x.golv].t); } return h.vill.map((o) => ({ ...o, har: Math.min(o.n, har[o.t] || 0) })); }
   rum(){ const h = this.S.hus; return h && h.rum[h.i]; }
@@ -74,14 +98,14 @@ export class Firma {
   rumKlart(){ const h = this.S.hus, x = this.rum(); if(x.fas !== 3 || !this.moblerat(x)) return null; x.fas = 4; this.rakna('rum'); if(h.i < h.rum.length - 1){ h.i++; this.sand('rumklart', h.i); return 'rum'; } this.sand('husklart'); return 'hus'; }
   // ---------- visningen och buden ----------
   betyg(h = this.S.hus){ const u = this.uppfyllt(h), stj = Math.max(1, u.filter((o) => o.har >= o.n).length), alla = h.rum.flatMap((x) => PLATSER.map((p) => x.mob[p])).filter(Boolean); const drom = !!h.drom && alla.some((m) => m[0] === h.drom), stil = alla.length > 0 && alla.filter((m) => m[1] === h.stil).length >= alla.length * B.STILANDEL;
-    const V = B.HUS[h.typ].varde * (h.fynd != null ? B.FYND.vardeAndel : 1), bonus = 1 + (drom ? B.DROM : 0) + (stil ? B.STILBONUS : 0); const hyra = 1 + this.S.verktyg.skylt * B.SKYLT + this.skattBonus(); return { u, stj, drom, stil, summa: Math.round(V * B.STJARNA[stj] * bonus * hyra + h.lagt * .5) }; }
-  skattBonus(){ const n = this.S.skatter.length; return n * B.SKATT + (n >= B.FYND.antal ? B.ALLASKATTER : 0); }
-  tillSalu(){ const h = this.S.hus; if(!h || h.rum.some((x) => x.fas < 4)) return null; const b = this.betyg(h); h.stj = b.stj; h.summa = b.summa; h.har = b; h.t = this.nu(); h.vanta = h.fynd != null ? 0 : B.HUS[h.typ].vanta; const ny = !this.S.kopare.includes(h.kopare); if(ny) this.S.kopare.push(h.kopare);
-    this.faRykte(b.stj * h.rum.length + (b.drom ? B.DROMRYKTE : 0) + (h.fynd != null ? B.FYNDRYKTE : 0)); this.rakna('stj', b.stj); if(h.fynd == null && !this.S.fixat.includes(h.typ)) this.S.fixat.push(h.typ); this.S.salu.push(h); this.S.hus = null; if(ny) this.sand('nykopare', h.kopare); if(h.fynd != null && !this.S.skatter.includes(h.fynd)){ this.S.skatter.push(h.fynd); this.sand('skatt', h.fynd); } this.sand('tillsalu', h); return h; }
+    const V = B.HUS[h.typ].varde * (h.fynd != null ? B.FYND.vardeAndel : h.manad ? B.MANAD.vardeAndel : 1), best = !!this.bestLage(h)?.ok, bonus = 1 + (drom ? B.DROM : 0) + (stil ? B.STILBONUS : 0) + (best ? B.BEST.bonus : 0) + (h.tradgard ? B.TRADGARD.bonus : 0); const hyra = 1 + this.S.verktyg.skylt * B.SKYLT + this.skattBonus(); return { u, stj, drom, stil, best, rykte: stj * h.rum.length + (drom ? B.DROMRYKTE : 0) + (h.fynd != null ? B.FYNDRYKTE : h.manad ? B.MANAD.rykte : 0), summa: Math.round(V * B.STJARNA[stj] * bonus * hyra + h.lagt * .5) }; }
+  skattBonus(){ const n = this.S.skatter.length; return n * B.SKATT + Math.floor(n / B.FYND.antal) * B.ALLASKATTER; }
+  tillSalu(){ const h = this.S.hus; if(!h || h.rum.some((x) => x.fas < 4)) return null; const b = this.betyg(h); h.stj = b.stj; h.summa = b.summa; h.har = b; h.t = this.nu(); h.vanta = !vanligt(h) ? 0 : B.HUS[h.typ].vanta; const ny = !this.S.kopare.includes(h.kopare); if(ny) this.S.kopare.push(h.kopare);
+    this.faRykte(b.rykte); if(h.manad) this.S.manader[h.manad] = 1; this.rakna('stj', b.stj); if(vanligt(h) && !this.S.fixat.includes(h.typ)) this.S.fixat.push(h.typ); this.S.salu.push(h); this.S.hus = null; if(ny) this.sand('nykopare', h.kopare); if(h.fynd != null && !this.S.skatter.includes(h.fynd)){ this.S.skatter.push(h.fynd); this.sand('skatt', h.fynd); } this.sand('tillsalu', h); return h; }
   budSteg(h, t = this.nu()){ return h.vanta <= 0 ? B.BUD.length - 1 : Math.max(0, Math.min(B.BUD.length - 1, Math.floor((t - h.t) / 1000 / h.vanta * (B.BUD.length - 1) + 1e-6))); }
   bud(h, t){ return Math.round(h.summa * B.BUD[this.budSteg(h, t)]); }
   budKlart(h){ return h.t + h.vanta * 1000; }
-  salj(id){ const i = this.S.salu.findIndex((h) => h.id === id); if(i < 0) return null; const h = this.S.salu[i], brutto = this.bud(h), netto = Math.max(1, brutto - h.skuld); this.S.salu.splice(i, 1); this.S.salda++; this.S.sistKopare = h.kopare; this.fa(netto, 'salj'); this.S.album.unshift({ id: h.id, typ: h.typ, kopare: h.kopare, stj: h.stj, pris: brutto, fynd: h.fynd, rum: h.rum.map((x) => ({ typ: x.typ, gt: x.gt, tapet: x.tapet, golv: x.golv, mob: x.mob })) }); this.S.album.length = Math.min(this.S.album.length, 30); this.rakna('salj'); this.sand('salt', h, netto); return { brutto, netto, skuld: h.skuld }; }
+  salj(id){ const i = this.S.salu.findIndex((h) => h.id === id); if(i < 0) return null; const h = this.S.salu[i], brutto = this.bud(h), netto = Math.max(1, brutto - h.skuld); this.S.salu.splice(i, 1); this.S.salda++; this.S.sistKopare = h.kopare; this.fa(netto, 'salj'); const post = { id: h.id, manad: h.manad, typ: h.typ, kopare: h.kopare, stj: h.stj, pris: brutto, fynd: h.fynd, rum: h.rum.map((x) => ({ typ: x.typ, gt: x.gt, tapet: x.tapet, golv: x.golv, mob: x.mob })) }; if(h.manad) this.S.manader[h.manad] = post; else this.S.album.unshift(post); this.S.album.length = Math.min(this.S.album.length, 30); this.rakna('salj'); this.sand('salt', h, netto); return { brutto, netto, skuld: h.skuld }; }
   kanLista(){ return this.S.salu.length < B.MAXSALU; }
   // ---------- verktyg, stilar ----------
   verktygPris(k){ return B.VERKTYG[k].pris[this.S.verktyg[k]] ?? null; }
@@ -95,7 +119,7 @@ export class Firma {
   latt(){ return Math.min(1, this.S.verktyg.hammare * .1 + (this.S.agt.proffs ? .5 : 0)); }
   // ---------- dagen: gåva, uppdrag, husfynd ----------
   nyDag(dag, igar){ const S = this.S; if(S.dag === dag) return false; S.svit++; S.dag = dag; S.dagar++;
-    const n = (S.dagar - 1) % B.FYND.antal, kvar = FYNDEN.map((_, i) => i).filter((i) => !S.skatter.includes(i)); if(S.fynd == null || S.skatter.includes(S.fynd) || S.fyndTaget) S.fynd = kvar.length ? kvar[0] : n; S.fyndTaget = 0;
+    const n = (S.dagar - 1) % FYNDEN.length, kvar = FYNDEN.map((_, i) => i).filter((i) => !S.skatter.includes(i)); if(S.fynd == null || S.skatter.includes(S.fynd) || S.fyndTaget) S.fynd = kvar.length ? kvar[0] : n; S.fyndTaget = 0; S.best = this.niva() >= B.BEST.niva ? this.nyBest() : null;
     S.uppdrag = { dag, l: blanda(['skrap', 'laga', 'riv', 'rum', 'stj', 'salj']).slice(0, 3).map((k, i) => ({ k, n: 0, mal: { skrap: 20, laga: 4, riv: 8, rum: 4, stj: 5, salj: 2 }[k], b: i, tagen: 0 })) }; this.sand('nydag', S.dagar); return true; }
   rakna(k, n = 1){ for(const u of this.S.uppdrag.l) if(u.k === k && u.n < u.mal){ u.n = Math.min(u.mal, u.n + n); if(u.n >= u.mal) this.sand('uppdragklart', u); } }
   taUppdrag(i){ const u = this.S.uppdrag.l[i]; if(!u || u.tagen || u.n < u.mal) return 0; u.tagen = 1; return this.fa(this.belopp(B.UPPDRAG[u.b]), 'uppdrag'); }
@@ -114,7 +138,7 @@ export class Firma {
   mastare(){ return Math.max(0, Math.floor((this.S.rykte - B.NIVAKRAV[B.NIVAKRAV.length - 1]) / B.MASTARE)); }
   // ---------- nästa mål: det som står på startskärmen och efter varje försäljning (K10) ----------
   nasta(){ const S = this.S, n = this.niva(); const hus = B.HUSID.find((k) => !S.oppna.includes(k)); if(hus){ const H = B.HUS[hus]; return n < H.niva ? { typ: 'niva', hus, har: S.rykte, av: B.NIVAKRAV[H.niva - 1] } : { typ: 'hus', hus, har: Math.min(S.mynt, H.pris), av: H.pris }; }
-    const stil = Object.keys(B.STILAR).find((s) => !S.stilar.includes(s)); if(stil) return { typ: 'stil', stil, har: Math.min(S.mynt, B.STILAR[stil][0]), av: B.STILAR[stil][0] }; const v = Object.keys(B.VERKTYG).find((k) => this.verktygPris(k) != null); if(v) return { typ: 'verktyg', v, har: Math.min(S.mynt, this.verktygPris(v)), av: this.verktygPris(v) }; if(S.skatter.length < B.FYND.antal) return { typ: 'skatter', har: S.skatter.length, av: B.FYND.antal }; const m = this.hemNasta(); if(m) return { typ: 'hem', har: Math.min(S.mynt, m.pris), av: m.pris }; return { typ: 'mastare', har: (S.rykte - B.NIVAKRAV.at(-1)) % B.MASTARE, av: B.MASTARE }; }
+    const stil = Object.keys(B.STILAR).find((s) => !S.stilar.includes(s)); if(stil) return { typ: 'stil', stil, har: Math.min(S.mynt, B.STILAR[stil][0]), av: B.STILAR[stil][0] }; const v = Object.keys(B.VERKTYG).find((k) => this.verktygPris(k) != null); if(v) return { typ: 'verktyg', v, har: Math.min(S.mynt, this.verktygPris(v)), av: this.verktygPris(v) }; if(S.skatter.length < FYNDEN.length) return { typ: 'skatter', har: S.skatter.length, av: S.skatter.length < B.FYND.antal ? B.FYND.antal : FYNDEN.length }; const m = this.hemNasta(); if(m) return { typ: 'hem', har: Math.min(S.mynt, m.pris), av: m.pris }; return { typ: 'mastare', har: (S.rykte - B.NIVAKRAV.at(-1)) % B.MASTARE, av: B.MASTARE }; }
   alltUpplast(){ const S = this.S; return S.oppna.length === B.HUSID.length && S.stilar.length === Object.keys(B.STILAR).length && Object.keys(B.VERKTYG).every((k) => this.verktygPris(k) == null); }
   // ---------- köpen ----------
   ge(k){ const S = this.S, K = B.KOP; if(k === 'kista' || k === 'pase'){ this.fa(K[k], 'kop'); this.sand('koptvara', k); return true; } if(S.agt[k]) return false; S.agt[k] = 1; const stil = (...l) => { for(const s of l) if(!S.stilar.includes(s)) S.stilar.push(s); };

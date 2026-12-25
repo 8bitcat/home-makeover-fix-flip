@@ -34,11 +34,13 @@ export const VERKTYG = {
   hammare: { niva: 3, pris: [420, 2000, 9500, 45000, 160000] },   // kortare reparationer
   skylt:   { niva: 4, pris: [800, 3000, 13000, 56000, 190000] },   // +3 % på varje försäljning
 };
-export const SKYLT = .03, SKATT = .01, ALLASKATTER = .06;         // skylten, varje minnessak, hela hyllan
+export const SKYLT = .03, SKATT = .01, ALLASKATTER = .06;         // skylten, varje minnessak, varje full hylla
 // mynt i rummen: varje skräp ger lite, och en gömd sak per rum ger mer (andel av husets värde)
 export const SKRAPANDEL = .0022, GOMDANDEL = .02, FORSTA_TAVLA = 25;
 // dagens husfynd (från dag 1, efter första sålda huset): litet hus med en egen historia och en minnessak
 export const FYND = { rum: 1, prisAndel: .12, vardeAndel: .55, antal: 14 };
+// månadens hus: samma hus för alla, ett per månad, två rum. Dagens beställning: ett villkor på nästa hus. Trädgården: frivillig
+export const MANAD = { niva: 2, efter: 2, rum: 2, prisAndel: .2, vardeAndel: .85, rykte: 5 }, BEST = { niva: 3, bonus: .2, luft: 1.15 }, TRADGARD = { niva: 3, bonus: .06 };
 // uppdrag och gåva: andel av värdet på det dyraste huset man har öppnat
 export const UPPDRAG = [.05, .05, .07], GAVA = [.05, .06, .07, .08, .16, .1, .3], SVITMAX = .5, SVITSTEG = .05;
 // mitt eget hus: rum att köpa och inreda precis som man vill. Efter nivå 12 ger var 120:e ryktespoäng en mästarstjärna
@@ -48,4 +50,4 @@ export const KOMPISGAVA = .04;
 export const KOP = { startpaket: 5000, kista: 60000, pase: 5000, allt: 100000, guldkvast: .5, proffs: 2, startPass: 3, startTimmar: 72 };
 export const PASSPAUS = 1800;                                     // så lång paus räknas som ett nytt pass (s)
 // ungefärliga handtider, bara för mätningen och texten «ungefär 3 min kvar». Provspelade i Playwright (BESLUT.md)
-export const TID = { skrap: 1.0, damm: 9, remsa: 1.5, skada: 9, farg: 7, mobel: 4.5, byte: 6, visning: 14, karta: 12 };
+export const TID = { skrap: 1.0, damm: 9, remsa: 1.5, skada: 9, farg: 7, mobel: 4.5, byte: 6, visning: 14, karta: 12, tradgard: 24 };

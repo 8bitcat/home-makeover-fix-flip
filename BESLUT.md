@@ -96,3 +96,11 @@ Alla 28 förslag är valda. Ordning: 1.0.2 = UX, spelmoment, animationer, p1, p2
 - **p4** Nya händelser: `erbjudande_nej`, `rum_klart`, `forsta_lagning`, `stjarnor_1–3`, `drom_hittad`, `stil_provad`.
 - **Balansen**, `krav.mjs homemakeover` 25 dec: «I BALANS: Home Makeover: Fix & Flip – 17 av 20 mål klaras», 3 är inte aktuella, 0 missar.
 - **Prov:** guide, hoppa, omstart, köp, köpskydd, spela, det nya och menyer på 15 språk i tre telefoner. 0 fel.
+
+## 1.0.3 – Månadens hus, beställningar, andra hyllan och trädgården (25 dec 2026)
+- **s1** Månadens hus: ett eget hus per månad med två rum, samma för alla. Årstidens tre möbler går att använda där och sedan i det egna huset. Huset ligger kvar i albumet. Från nivå 2, när två hus är sålda. Nytt hus första dagen i månaden.
+- **s2** Dagens beställning: ett villkor på nästa hus (tapet, stil, önskemål eller liten budget). Ger 20 % mer betalt. Missar man den händer ingenting. Från nivå 3.
+- **s3** 14 nya minnessaker på hylla 2, som börjar när hylla 1 är full. En full hylla ger 6 %.
+- **s4** Trädgården: tre korta moment före visningen (gräs, staket, blommor). Frivilligt, ger 6 % mer betalt. Från nivå 3.
+- **Balansen**, `krav.mjs homemakeover` 25 dec 20:51 UTC: «I BALANS: Home Makeover: Fix & Flip – 17 av 20 mål klaras», 3 är inte aktuella, 0 missar.
+- **Prov:** det nya provet `manad` på 15 språk, menyer på 15 språk och hela sviten. 639 texter på 15 språk.
