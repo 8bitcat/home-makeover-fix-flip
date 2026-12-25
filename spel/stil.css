@@ -68,3 +68,4 @@ input.kod { width: 100%; height: 48px; border: 8px solid transparent; border-ima
 .reglage { image-rendering: pixelated; touch-action: pan-y; display: block; } .foreefter { justify-content: space-between; padding: 0 8px; }
 .vara.m { padding-top: 4px; } .vara.m .kn { margin-top: 8px; } [data-ruta="butik"] .kropp { gap: 6px; }
 [data-ruta="stilar"] .li h3 { font-size: 18px; } [data-ruta="stilar"] .li .kn { padding-left: 2px; padding-right: 2px; }
+.rosta { display: flex; justify-content: center; gap: 10px; } .rosta button { width: 64px; height: 56px; display: grid; place-items: center; background: none; border: 0; padding: 0; } .rosta img { width: 54px; height: 54px; }

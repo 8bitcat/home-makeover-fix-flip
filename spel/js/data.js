@@ -43,9 +43,10 @@ export const RUMTYP = {
   atel: { namn: ['Studio', 'Ateljé'], fonster: 1, stor: ['staffli', 'skrivbord', 'flygel'], sida: ['bokhylla', 'glob', 'piano', 'vaxthylla'], vagg: ['tavla', 'klocka', 'spegel', 'ratt'], fram: ['golvlampa', 'skulptur', 'gitarr', 'monstera'] },
   lykt: { namn: ['Lantern room', 'Lanternin'], fonster: 1, stor: ['teleskop', 'lasfatolj', 'staffli'], sida: ['glob', 'akvarium', 'bokhylla', 'vaxthylla'], vagg: ['ratt', 'slinga', 'klocka', 'tavla'], fram: ['golvlampa', 'matta', 'katt', 'skulptur'] },
 };
-export const HUSNAMN = { sjobod: ['Boathouse', 'Sjöboden'], torp: ['Cottage', 'Torpet'], radhus: ['Town House', 'Radhuset'], vaning: ['City Flat', 'Stadsvåningen'], villa: ['Garden Villa', 'Villan'], herrgard: ['Manor', 'Herrgården'], fyr: ['Lighthouse', 'Fyren'] };
-export const HUSRUM = { sjobod: ['vard', ['sov', 'kok']], torp: [['kok', 'vard'], ['sov', 'bad']], radhus: ['kok', ['vard', 'barn'], ['sov', 'bad']], vaning: ['vard', ['atel', 'kok'], ['bad', 'sov']], villa: ['kok', 'vard', ['barn', 'atel'], ['bad', 'sov']], herrgard: ['vard', 'atel', ['sov', 'barn'], ['bad', 'kok']], fyr: ['kok', 'sov', ['bad', 'atel'], 'lykt'] };
-export const STILNAMN = { enkel: ['Simple', 'Enkel'], skandi: ['Nordic', 'Nordisk'], lantlig: ['Country', 'Lantlig'], retro: ['Retro', 'Retro'], kust: ['Coastal', 'Kust'], botanisk: ['Botanical', 'Botanisk'], kunglig: ['Royal', 'Kunglig'] };
+export const HUSNAMN = { sjobod: ['Boathouse', 'Sjöboden'], torp: ['Cottage', 'Torpet'], radhus: ['Town House', 'Radhuset'], vaning: ['City Flat', 'Stadsvåningen'], villa: ['Garden Villa', 'Villan'], herrgard: ['Manor', 'Herrgården'], fyr: ['Lighthouse', 'Fyren'], husbat: ['Houseboat', 'Husbåten'], vaxthus: ['Greenhouse', 'Växthuset'], kvarn: ['Windmill', 'Kvarnen'], observ: ['Observatory', 'Observatoriet'] };
+export const HUSRUM = { sjobod: ['vard', ['sov', 'kok']], torp: [['kok', 'vard'], ['sov', 'bad']], radhus: ['kok', ['vard', 'barn'], ['sov', 'bad']], vaning: ['vard', ['atel', 'kok'], ['bad', 'sov']], villa: ['kok', 'vard', ['barn', 'atel'], ['bad', 'sov']], herrgard: ['vard', 'atel', ['sov', 'barn'], ['bad', 'kok']], fyr: ['kok', 'sov', ['bad', 'atel'], 'lykt'],
+  husbat: ['kok', ['vard', 'barn'], 'bad', 'sov'], vaxthus: ['vard', ['kok', 'atel'], ['bad', 'sov'], 'barn'], kvarn: ['kok', ['vard', 'barn'], 'sov', ['atel', 'bad']], observ: ['atel', ['vard', 'kok'], ['sov', 'bad'], 'barn'] };
+export const STILNAMN = { enkel: ['Simple', 'Enkel'], skandi: ['Nordic', 'Nordisk'], lantlig: ['Country', 'Lantlig'], retro: ['Retro', 'Retro'], kust: ['Coastal', 'Kust'], botanisk: ['Botanical', 'Botanisk'], kunglig: ['Royal', 'Kunglig'], vinter: ['Winter', 'Vinter'], var: ['Spring', 'Vår'], sommar: ['Summer', 'Sommar'], host: ['Autumn', 'Höst'] };
 export const TAPETER = [{ namn: ['Sunny stripes', 'Solränder'], t: 'ljus' }, { namn: ['Leaves', 'Blad'], t: 'vaxt' }, { namn: ['Little stars', 'Småstjärnor'], t: 'barn' }, { namn: ['Damask', 'Medaljong'], t: 'lyx' }, { namn: ['Waves', 'Vågor'], t: 'hav' }, { namn: ['Brush strokes', 'Penseldrag'], t: 'konst' }];
 export const GOLV = [{ namn: ['Pale birch', 'Ljus björk'], t: 'ljus' }, { namn: ['Warm oak', 'Varm ek'], t: 'mys' }, { namn: ['Checkered tiles', 'Rutigt klinker'], t: 'mat' }, { namn: ['Herringbone', 'Fiskbensparkett'], t: 'lyx' }];
 export const SKADETYP = [
@@ -120,4 +121,19 @@ export const VERKTYGNAMN = {
 };
 export const UPPDRAG = { skrap: ['Pick up {0} pieces of junk', 'Plocka upp {0} skräp'], laga: ['Do {0} repairs', 'Gör {0} reparationer'], riv: ['Tear down {0} strips of wallpaper', 'Riv {0} tapetremsor'], rum: ['Finish {0} rooms', 'Gör klart {0} rum'], stj: ['Earn {0} stars', 'Få {0} stjärnor'], salj: ['Sell {0} houses', 'Sälj {0} hus'] };
 export const TRADGARD = { gras: { namn: ['Mow the lawn', 'Klipp gräset'], gor: ['Drag over the tall grass', 'Dra över det höga gräset'] }, staket: { namn: ['Paint the fence', 'Måla staketet'], gor: ['Drag the brush along the fence', 'Dra rollern längs staketet'] }, plantera: { namn: ['Plant the flowers', 'Plantera blommorna'], gor: ['Tap the holes', 'Tryck på groparna'] } };
-export const NIVANAMN = [['Beginner', 'Nybörjare'], ['Handy helper', 'Händig hjälpreda'], ['Pipe tamer', 'Rörtämjare'], ['Local fixer', 'Stadens fixare'], ['Spark expert', 'Elsäker'], ['City renovator', 'Stadsrenoverare'], ['Pattern master', 'Mönstermästare'], ['Villa expert', 'Villaexpert'], ['Harbor name', 'Känd i hamnen'], ['Manor restorer', 'Herrgårdsräddare'], ['Town legend', 'Stadens legend'], ['Keeper of the light', 'Fyrens väktare']];
+// veckans rum: ett tema per vecka, samma för alla. Turordningen följer kalendern
+export const VECKOTEMA = [
+  { typ: 'vard', text: ['A corner for a rainy Sunday', 'Ett hörn för en regnig söndag'] },
+  { typ: 'kok', text: ['Breakfast for six', 'Frukost för sex personer'] },
+  { typ: 'sov', text: ['A bedroom for a night owl', 'Ett sovrum för en nattuggla'] },
+  { typ: 'atel', text: ['A studio for loud ideas', 'En ateljé för högljudda idéer'] },
+  { typ: 'bad', text: ['A bath after a long day', 'Ett bad efter en lång dag'] },
+  { typ: 'barn', text: ['A room for a small explorer', 'Ett rum för en liten upptäckare'] },
+  { typ: 'vard', text: ['Game night with friends', 'Spelkväll med kompisar'] },
+  { typ: 'kok', text: ['The baker is moving in', 'Bagaren flyttar in'] },
+  { typ: 'sov', text: ['A bedroom for a sea captain', 'Ett sovrum för en sjökapten'] },
+  { typ: 'atel', text: ['A studio with a view', 'En ateljé med utsikt'] },
+  { typ: 'bad', text: ['A bathroom fit for a queen', 'Ett badrum för en drottning'] },
+  { typ: 'barn', text: ['Indoor day for three kids', 'Innedag för tre barn'] },
+];
+export const NIVANAMN = [['Beginner', 'Nybörjare'], ['Handy helper', 'Händig hjälpreda'], ['Pipe tamer', 'Rörtämjare'], ['Local fixer', 'Stadens fixare'], ['Spark expert', 'Elsäker'], ['City renovator', 'Stadsrenoverare'], ['Pattern master', 'Mönstermästare'], ['Villa expert', 'Villaexpert'], ['Harbor name', 'Känd i hamnen'], ['Manor restorer', 'Herrgårdsräddare'], ['Town legend', 'Stadens legend'], ['Keeper of the light', 'Fyrens väktare'], ['Across the bridge', 'Över bron'], ['Green thumb', 'Gröna fingrar'], ['Wind catcher', 'Vindfångare'], ['Star of the town', 'Stadens stjärna']];

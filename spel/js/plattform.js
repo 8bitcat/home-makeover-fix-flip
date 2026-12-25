@@ -20,8 +20,12 @@ export const h = (n, f) => { try { st8()?.h(n, f); } catch { /* ok */ } };
 // Produkterna skapas i App Store Connect med asc/asc-iap.mjs (id io.eightbitcat.homemakeover.<nyckel>).
 // once = engångsköp (går att återställa), annars förbrukningsköp. usd = reservpris innan App Store svarat.
 export const PRODUKTER = {
-  allt: { usd: '$24.99', kr: 249, once: true, ikon: 'kista', namn: ['The Whole Workshop', 'Hela verkstaden'], text: ['All 7 styles, Pro Tools and lots of coins.', 'Alla 7 stilar, Proffsverktyg och massor av mynt.'], marke: ['Everything', 'Allt'] },
+  allt: { usd: '$24.99', kr: 249, once: true, ikon: 'kista', namn: ['The Whole Workshop', 'Hela verkstaden'], text: ['Every style, Pro Tools and lots of coins.', 'Alla stilar, Proffsverktyg och massor av mynt.'], marke: ['Everything', 'Allt'] },
   startpaket: { usd: '$2.99', kr: 29, once: true, ikon: 'guldkvast', namn: ['Starter Pack', 'Startpaket'], text: ['Golden broom, Retro and coins.', 'Guldkvast, Retro och mynt.'], marke: ['Only once', 'Bara en gång'] },
+  stilvinter: { usd: '$1.99', kr: 20, once: true, ars: 'vinter', ikon: 'stilar', namn: ['Winter Style', 'Vinterstilen'], text: ['Snow on the shelves and frost on the sofa.', 'Snö på hyllorna och frost på soffan.'] },
+  stilvar: { usd: '$1.99', kr: 20, once: true, ars: 'var', ikon: 'stilar', namn: ['Spring Style', 'Vårstilen'], text: ['Tulips, mint and a little sun.', 'Tulpaner, mint och lite sol.'] },
+  stilsommar: { usd: '$1.99', kr: 20, once: true, ars: 'sommar', ikon: 'stilar', namn: ['Summer Style', 'Sommarstilen'], text: ['Bamboo, bunting and warm evenings.', 'Bambu, vimplar och varma kvällar.'] },
+  stilhost: { usd: '$1.99', kr: 20, once: true, ars: 'host', ikon: 'stilar', namn: ['Autumn Style', 'Höststilen'], text: ['Falling leaves and dark wood.', 'Fallande löv och mörkt trä.'] },
   stilpaket: { usd: '$3.99', kr: 39, once: true, ikon: 'stilar', namn: ['Style Pack', 'Stilpaket'], text: ['Nordic, Country and Coastal.', 'Nordisk, Lantlig och Kust.'] },
   proffs: { usd: '$5.99', kr: 59, once: true, ikon: 'lada', namn: ['Pro Tools', 'Proffsverktyg'], text: ['Repairs take half the time, forever.', 'Reparationer går på halva tiden, för alltid.'] },
   kista: { usd: '$9.99', kr: 99, ikon: 'kista', namn: ['Coin Chest', 'Myntkista'], text: ['Enough for a big house or a new style.', 'Räcker till ett stort hus eller en ny stil.'], marke: ['Best value', 'Bäst värde'] },

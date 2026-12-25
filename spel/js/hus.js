@@ -1,7 +1,7 @@
 // Firman: husen man köper, rummen man rustar upp, köparna, buden, verktygen och ryktet. Ingen grafik och inget DOM här,
 // så att balansagenten kan spela spelet i Node. Tiden kommer från Date.now() och slumpen från Math.random().
 import * as B from './balans.js';
-import { RUMTYP, KOPARE, SAKER, DROMMAR, FYNDEN, TAPETER, GOLV, HUSRUM, SKADETYP, ONSKEID, ARSTID, ARSSAK, MANADER } from './data.js';
+import { RUMTYP, KOPARE, SAKER, DROMMAR, FYNDEN, TAPETER, GOLV, HUSRUM, SKADETYP, ONSKEID, ARSTID, ARSSAK, MANADER, VECKOTEMA } from './data.js';
 export const PLATSER = ['stor', 'sida', 'vagg', 'fram'];
 let r = Math.random; const slump = (a) => a[Math.floor(r() * a.length)], blanda = (a) => { a = [...a]; for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 // samma frö ger samma hus för alla spelare
@@ -9,10 +9,10 @@ const fro = (t) => { let a = 2166136261; for(const c of t) a = Math.imul(a ^ c.c
 // var huset står på kartan
 export const tomt = (h) => h.manad ? 'manad' : h.fynd != null ? 'fynd' : h.typ, vanligt = (h) => h.fynd == null && !h.manad;
 export const nyttSpel = () => ({ v: 1, mynt: 0, tot: 0, rykte: 0, salda: 0, hus: null, salu: [], verktyg: { kvast: 0, sack: 0, skrapa: 0, hammare: 0, skylt: 0 }, stilar: ['enkel'], skatter: [], kopare: [], album: [],
-  oppna: ['sjobod'], fixat: [], agt: {}, tx: [], dag: '', dagar: 0, svit: 0, frys: 1, gava: { n: 0, dag: '' }, fynd: null, hem: [], manader: {}, best: null, uppdrag: { dag: '', l: [] }, pass: 0, sist: 0, erb: 0, guide: 0, nr: 1, tips: {} });
+  oppna: ['sjobod'], fixat: [], agt: {}, tx: [], dag: '', dagar: 0, svit: 0, frys: 1, gava: { n: 0, dag: '' }, fynd: null, hem: [], manader: {}, best: null, veckan: null, uppdrag: { dag: '', l: [] }, pass: 0, sist: 0, erb: 0, guide: 0, nr: 1, tips: {} });
 
 export class Firma {
-  constructor(sparat, { nu } = {}){ const n = nyttSpel(); this.S = sparat && sparat.v ? { ...n, ...sparat, verktyg: { ...n.verktyg, ...sparat.verktyg } } : n; this.nu = nu || (() => Date.now()); this.lyss = {}; }
+  constructor(sparat, { nu } = {}){ const n = nyttSpel(); this.S = sparat && sparat.v ? { ...n, ...sparat, verktyg: { ...n.verktyg, ...sparat.verktyg } } : n; this.nu = nu || (() => Date.now()); this.lyss = {}; if(this.S.agt.allt) for(const s in B.STILAR) if(!this.S.stilar.includes(s)) this.S.stilar.push(s); }
   pa(h, f){ (this.lyss[h] ||= []).push(f); } sand(h, ...a){ for(const f of this.lyss[h] || []) f(...a); }
   // ---------- pengar, rykte och nivå ----------
   fa(n, varfor = 'spel'){ n = Math.round(n); if(n <= 0) return 0; this.S.mynt += n; this.S.tot += n; this.sand('mynt', n, varfor); return n; }
@@ -132,16 +132,25 @@ export class Firma {
   // ---------- mitt eget hus: inga köpare och inget på notan, bara det man själv vill ha ----------
   hemNasta(){ const i = this.S.hem.length; return i < B.HEM.rum.length ? { typ: B.HEM.rum[i], pris: B.HEM.pris[i] } : null; }
   kopHem(){ const n = this.hemNasta(); if(!n) return 'max'; if(this.niva() < B.HEM.niva) return 'niva'; if(!this.dra(n.pris)) return 'mynt'; const R = RUMTYP[n.typ]; this.S.hem.push({ typ: n.typ, fas: 4, skrap: [], remsor: [], nat: [1, 1], damm: 1, skador: [], gt: 0, tapet: 0, golv: 1, mob: {}, alt: Object.fromEntries(PLATSER.map((p) => [p, R[p]])) }); this.sand('hemrum', this.S.hem.length); return 'ok'; }
-  hemPris(sak, stil){ return Math.round(B.HUS[this.basta()].mobel * SAKER[sak].p * B.STILPRIS[stil]); }
-  hemStall(i, plats, sak, stil){ const x = this.S.hem[i], f = x.mob[plats]; if(f && f[0] === sak && f[1] === stil) return 'har'; const p = this.hemPris(sak, stil); if(!this.dra(p)) return 'mynt'; x.mob[plats] = [sak, stil, p]; return 'ok'; }
-  hemMala(i, vad, n){ this.S.hem[i][vad] = n; return 'ok'; }
-  mastare(){ return Math.max(0, Math.floor((this.S.rykte - B.NIVAKRAV[B.NIVAKRAV.length - 1]) / B.MASTARE)); }
+  // ---------- veckans rum ----------
+  // ISO-veckan i spelarens egen tid, och hur många veckor som har gått (väljer temat)
+  vecka(){ const d = new Date(this.nu()), m = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); m.setUTCDate(m.getUTCDate() + 3 - (m.getUTCDay() + 6) % 7); const a = m.getUTCFullYear(), v = 1 + Math.floor((m - Date.UTC(a, 0, 1)) / 6048e5); return { id: `${a}-W${String(v).padStart(2, '0')}`, tema: VECKOTEMA[Math.floor(m / 6048e5) % VECKOTEMA.length] }; }
+  hemR(i){ return i === 'v' ? this.S.veckan?.rum : this.S.hem[i]; }
+  veckoRum(){ const { id, tema } = this.vecka(); if(this.S.veckan?.id !== id){ const Q = RUMTYP[tema.typ]; this.S.veckan = { id, klar: 0, inne: 0, fatt: 0, stj: 0, rum: { typ: tema.typ, fas: 4, skrap: [], remsor: [], nat: [1, 1], damm: 1, skador: [], gt: 0, tapet: 0, golv: 1, mob: {}, alt: Object.fromEntries(PLATSER.map((p) => [p, Q[p]])) } }; } return this.S.veckan; }
+  veckaKvar(){ return this.niva() >= B.VECKA.niva && !(this.S.veckan?.id === this.vecka().id && this.S.veckan.klar); }
+  // rummet visas upp: gåvan kommer bara första gången varje vecka
+  veckaVisa(){ const v = this.S.veckan; if(!v || Object.keys(v.rum.mob).length < 4) return null; v.inne = 0; if(v.klar) return 0; v.klar = 1; return this.fa(this.belopp(B.VECKA.gava), 'vecka'); }
+  veckaStj(n){ const v = this.S.veckan; if(!v) return 0; v.stj = n; const ny = Math.min(B.VECKA.max, n) - v.fatt; if(ny <= 0) return 0; v.fatt += ny; return this.fa(this.belopp(B.VECKA.stjarna) * ny, 'vecka'); }
+  hemPris(sak, stil, i){ if(i === 'v') return 0; return Math.round(B.HUS[this.basta()].mobel * SAKER[sak].p * B.STILPRIS[stil]); }
+  hemStall(i, plats, sak, stil){ const x = this.hemR(i), f = x.mob[plats]; if(f && f[0] === sak && f[1] === stil) return 'har'; const p = this.hemPris(sak, stil, i); if(p && !this.dra(p)) return 'mynt'; x.mob[plats] = [sak, stil, p]; return 'ok'; }
+  hemMala(i, vad, n){ this.hemR(i)[vad] = n; return 'ok'; }
+  mastare(){ return Math.max(0, Math.floor((this.S.rykte - B.MASTARFRAN) / B.MASTARE)); }
   // ---------- nästa mål: det som står på startskärmen och efter varje försäljning (K10) ----------
   nasta(){ const S = this.S, n = this.niva(); const hus = B.HUSID.find((k) => !S.oppna.includes(k)); if(hus){ const H = B.HUS[hus]; return n < H.niva ? { typ: 'niva', hus, har: S.rykte, av: B.NIVAKRAV[H.niva - 1] } : { typ: 'hus', hus, har: Math.min(S.mynt, H.pris), av: H.pris }; }
-    const stil = Object.keys(B.STILAR).find((s) => !S.stilar.includes(s)); if(stil) return { typ: 'stil', stil, har: Math.min(S.mynt, B.STILAR[stil][0]), av: B.STILAR[stil][0] }; const v = Object.keys(B.VERKTYG).find((k) => this.verktygPris(k) != null); if(v) return { typ: 'verktyg', v, har: Math.min(S.mynt, this.verktygPris(v)), av: this.verktygPris(v) }; if(S.skatter.length < FYNDEN.length) return { typ: 'skatter', har: S.skatter.length, av: S.skatter.length < B.FYND.antal ? B.FYND.antal : FYNDEN.length }; const m = this.hemNasta(); if(m) return { typ: 'hem', har: Math.min(S.mynt, m.pris), av: m.pris }; return { typ: 'mastare', har: (S.rykte - B.NIVAKRAV.at(-1)) % B.MASTARE, av: B.MASTARE }; }
+    const stil = Object.keys(B.STILAR).find((s) => !S.stilar.includes(s)); if(stil) return { typ: 'stil', stil, har: Math.min(S.mynt, B.STILAR[stil][0]), av: B.STILAR[stil][0] }; const v = Object.keys(B.VERKTYG).find((k) => this.verktygPris(k) != null); if(v) return { typ: 'verktyg', v, har: Math.min(S.mynt, this.verktygPris(v)), av: this.verktygPris(v) }; if(S.skatter.length < FYNDEN.length) return { typ: 'skatter', har: S.skatter.length, av: S.skatter.length < B.FYND.antal ? B.FYND.antal : FYNDEN.length }; const m = this.hemNasta(); if(m) return { typ: 'hem', har: Math.min(S.mynt, m.pris), av: m.pris }; return { typ: 'mastare', har: (S.rykte - B.MASTARFRAN) % B.MASTARE, av: B.MASTARE }; }
   alltUpplast(){ const S = this.S; return S.oppna.length === B.HUSID.length && S.stilar.length === Object.keys(B.STILAR).length && Object.keys(B.VERKTYG).every((k) => this.verktygPris(k) == null); }
   // ---------- köpen ----------
   ge(k){ const S = this.S, K = B.KOP; if(k === 'kista' || k === 'pase'){ this.fa(K[k], 'kop'); this.sand('koptvara', k); return true; } if(S.agt[k]) return false; S.agt[k] = 1; const stil = (...l) => { for(const s of l) if(!S.stilar.includes(s)) S.stilar.push(s); };
-    if(k === 'startpaket'){ S.agt.guldkvast = 1; stil('retro'); this.fa(K.startpaket, 'kop'); } else if(k === 'stilpaket') stil('skandi', 'lantlig', 'kust'); else if(k === 'allt'){ S.agt.proffs = S.agt.stilpaket = 1; stil(...Object.keys(B.STILAR)); this.fa(K.allt, 'kop'); } this.sand('koptvara', k); return true; }
+    if(k === 'startpaket'){ S.agt.guldkvast = 1; stil('retro'); this.fa(K.startpaket, 'kop'); } else if(k === 'stilpaket') stil('skandi', 'lantlig', 'kust'); else if(k.startsWith('stil') && B.ARSSLAPP[k.slice(4)]) stil(k.slice(4)); else if(k === 'allt'){ S.agt.proffs = S.agt.stilpaket = 1; stil(...Object.keys(B.STILAR)); this.fa(K.allt, 'kop'); } this.sand('koptvara', k); return true; }
   // köpt en gång till på en ny telefon: möbler och verktyg kommer tillbaka, men mynten delas bara ut en gång per köp
 }

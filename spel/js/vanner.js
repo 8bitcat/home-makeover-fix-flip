@@ -158,6 +158,11 @@ export const vanner = {
   async gava(kod) { const j = await anrop('POST', '/tack', { id: this.id(), kod: siffror(kod), guld: 120, klass: 'priest', namn: 'Makeover' }); return j ? { ok: !!j.ok, fel: j.fel } : { ok: false, fel: 'nat' }; },
   async hamtaGavor() { const j = await anrop('POST', '/tack/hamta', { id: this.id() }); return j && Array.isArray(j.fran) ? j.fran : []; },
 
+  // veckans rum: skicka in mitt, hämta kompisarnas och andras, ge 1–3 stjärnor. Svaret { ok, mitt, rum:[…] } eller null utan nät
+  async rumIn(vecka, r) { const b = { id: this.id(), vecka, rum: { typ: r.typ, tapet: r.tapet, golv: r.golv, mob: Object.fromEntries(Object.entries(r.mob).map(([p, m]) => [p, [m[0], m[1]]])) } }; let j = await anrop('POST', '/rum', b); if (j?.fel === 'id' && (await this.reg())) j = await anrop('POST', '/rum', b); return j?.ok ? j : null; },
+  async rumLista(vecka) { const j = await anrop('GET', `/rum?id=${encodeURIComponent(this.id())}&vecka=${vecka}`); return j?.ok && Array.isArray(j.rum) ? j : null; },
+  async rumStj(nr, n) { const j = await anrop('POST', '/rum/stj', { id: this.id(), nr, n }); return !!j?.ok; },
+
   delaLank() { const k = this.kod(); return k ? `${SERVER}/v/${k}` : null; },
   kodUrLank(text) {
     const s = String(text ?? ''), m = s.match(/\/v\/(\d{6})(?!\d)/) || s.trim().match(/^(\d{3})[\s-]?(\d{3})$/);
