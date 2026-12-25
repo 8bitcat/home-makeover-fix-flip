@@ -72,3 +72,4 @@ och med Safaris motor (`WEBKIT=1`).
 - **Apprapporten** beställs i tornet när Carl har tackat ja till TestFlight (läget var INVITED vid inskicket).
 - **25 dec 2026:** 1.0 godkänd och ute (READY_FOR_SALE). Självuppdateringen 1.0.1 släppt samma kväll: ljud gjort i kod och två rättningar. Släppskriptets spärr frågar nu App Store utan cache.
 - **25 dec 2026:** Apprapporten beställd i tornet.
+- **25 dec 2026:** Apprapporten klar: https://kingensdator.taildec823.ts.net/rapport/home-makeover-fix-flip/ (28 förslag, 27 som självuppdatering). Ingen kod ändrad. Balans 17 av 20 mål, 0 missar, så inget till balans fixaren. Rapportverktygen: `kontrolltorn/app/rapporter/_verktyg/makeover/` (`sida.py` bygger sidan).

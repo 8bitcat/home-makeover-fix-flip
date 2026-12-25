@@ -15,7 +15,7 @@ Koncept, balansplan, köpplan och funktionsplan: `KONCEPT.md`. Alla val och K1�
 - Hela spelet är omritat i Drömgården-stilen med Opus 5.6. Före och efter: https://kingensdator.taildec823.ts.net/rapport/home-makeover-fix-flip-omritning/
 
 ## NÄSTA STEG
-**Apprapporten** beställs i tornet 25 dec, efter släppet av 1.0.1. Förslagen byggs sedan som nästa självuppdatering: `node tools/slapp.mjs 1.0.2 "…"`.
+**Apprapporten** är klar sedan 25 dec: https://kingensdator.taildec823.ts.net/rapport/home-makeover-fix-flip/. Vänta på vad Carl kryssar i (tornet skickar valet hit). Förslagen byggs sedan som 1.0.2: `node tools/slapp.mjs 1.0.2 "…"`.
 - AI-ljuden ligger i `ljud-ej-godkant/`, som inte byggs med. `app/build.mjs` stoppar bygget om en ljudfil följer med. Fråga inte Carl om AI-ljudet.
 
 ## Så här gör man
