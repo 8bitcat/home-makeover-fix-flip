@@ -9,6 +9,8 @@ export const ik = (k) => img(ikon(k), 'ik' + k);
 const TUSEN = { en: ',', ms: ',', de: '.', es: '.', it: '.', pt: '.', nl: '.', da: '.', tr: '.', id: '.' }[LANG] || '\u00a0', KOMMA = LANG === 'en' || LANG === 'ms' ? '.' : ',';
 export const F = (n) => { n = Math.floor(n || 0); if(n < 1e5) return String(n).replace(/\B(?=(\d{3})+$)/g, TUSEN); for(const [g, s] of [[1e9, 'B'], [1e6, 'M'], [1e3, 'k']]) if(n >= g){ const v = n / g; return (v < 100 ? String(Math.floor(v * 10) / 10).replace('.', KOMMA) : Math.floor(v)) + s; } };
 export const tid = (s) => { s = Math.max(0, Math.ceil(s)); return s < 60 ? s + '\u00a0s' : s < 3600 ? Math.ceil(s / 60) + '\u00a0min' : Math.floor(s / 3600) + '\u00a0h' + (s % 3600 >= 60 ? '\u00a0' + Math.floor(s % 3600 / 60) + '\u00a0min' : ''); };
+// ord som ska få plats på en rad (eller i sin ruta): texten krymper två punkter i taget
+export const passa = (l) => requestAnimationFrame(() => { for(const e of l) for(let z = 18; z >= 12 && e.scrollWidth > e.clientWidth + 1; z -= 2) e.style.fontSize = z + 'px'; });
 export const stapel = (a, b, k = '') => { const i = el('i'), s = el('span', 'stapel ' + k, i); i.style.width = Math.max(0, Math.min(100, a / b * 100)) + '%'; return s; };
 export const pris = (n) => el('span', 'pr', ik('mynt'), F(n));
 export function kn(text, f, o = {}){ const b = el('button', 'kn ' + (o.k || ''), o.ik && ik(o.ik), el('span', '', text)); b.type = 'button'; if(o.id) b.dataset.id = o.id; b.addEventListener('click', (e) => { e.stopPropagation(); ljud(o.ljud || 'klick'); f(b, e); }); return b; }

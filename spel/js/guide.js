@@ -22,7 +22,9 @@ export class Guide {
       { t: ['Three more things and the room is ready.', 'Tre saker till så är rummet klart.'], mal: () => rum()?.fas === 3 && $('.kort3'), fri: true, klar: () => fas(4) || (S.hus && G.moblerat(G.rum())) },
       { t: ['Every place is filled. Tap Done!', 'Alla platser är fyllda. Tryck på Klart!'], mal: d('rumklart'), klar: () => fas(4) || r1() || !!$('[data-id="nastarum"]') },
       { t: ['Before and after! On to the next room.', 'Före och efter! Vidare till nästa rum.'], mal: d('nastarum'), klar: () => r1() },
-      { tyst: true, klar: sen },                                   // rum två gör spelaren själv, med tips när något är nytt
+      { tyst: true, klar: () => sen() || (rum()?.fas === 3 && S.hus.i > 0 && !this.ruta()) },   // rum två gör spelaren själv, med tips när något är nytt
+      { t: ['Tap Ingrid! She has a secret dream that is not on the list.', 'Tryck på Ingrid! Hon har en hemlig dröm som inte står på listan.'], t2: ['Tap the buyer: there is a secret dream to find.', 'Tryck på köparen: det finns en hemlig dröm att hitta.'], mal: () => rum()?.fas === 3 && !this.ruta() && $('#kund .ko'), klar: () => sen() || !S.hus?.drom || this.ruta() === 'kopare' || G.rum().fas > 3 },
+      { tyst: true, klar: sen },
       { t: ['Ingrid is bidding! Tap here to see it.', 'Ingrid lägger bud! Tryck här så ser du det.'], t2: ['There is a bid! Tap here to see it.', 'Det har kommit ett bud! Tryck här så ser du det.'], mal: d('salj_'), klar: () => sald() || this.ruta() === 'bud' },
       { t: ['The bid keeps growing for a minute. Sell now and get your coins!', 'Budet växer i en minut till. Sälj nu så får du dina mynt!'], mal: () => $('[data-ruta="bud"] .li .kn'), klar: () => sald() },
     ]; }

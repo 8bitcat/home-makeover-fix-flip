@@ -42,7 +42,8 @@ export class Firma {
     const K = KOPARE[h.kopare], finns = {}; for(const t of ONSKEID){ finns[t] = 0; for(const x of h.rum){ for(const p of PLATSER) if(x.alt[p].some((s) => SAKER[s].t.includes(t))) finns[t]++; if(TAPETER.some((a) => a.t === t)) finns[t]++; if(GOLV.some((a) => a.t === t)) finns[t]++; } }
     let l = K.vill.filter((t) => finns[t] > 0); for(const t of blanda(ONSKEID)) if(l.length < 3 && !l.includes(t) && finns[t] > 1) l.push(t); l = l.slice(0, 3).map((t) => ({ t, n: Math.max(1, Math.min(h.rum.length + 1, Math.round(finns[t] * .7))) }));
     for(let v = 0; v < 30 && !this.gar(h, l); v++) { const s = l.reduce((a, b) => b.n > a.n ? b : a); if(s.n > 1) s.n--; else break; }
-    h.vill = l; const kan = h.rum.flatMap((x) => PLATSER.flatMap((p) => x.alt[p])).filter((s) => DROMMAR[s]); h.drom = kan.length ? slump(kan) : null; }
+    h.vill = l; const iRum = (l) => l.flatMap((x) => PLATSER.flatMap((p) => x.alt[p])).filter((s) => DROMMAR[s]), sista = this.S.salda ? [] : iRum(h.rum.slice(-1)), kan = sista.length ? sista : iRum(h.rum);   // i första huset finns drömsaken i sista rummet, där Berit berättar om den
+     h.drom = kan.length ? slump(kan) : null; }
   gar(h, l){ for(let f = 0; f < 40; f++){ const kvar = Object.fromEntries(l.map((o) => [o.t, o.n])); const val = blanda(h.rum.flatMap((x) => [...PLATSER.map((p) => x.alt[p].map((s) => SAKER[s].t)), TAPETER.map((a) => [a.t]), GOLV.map((a) => [a.t])]));
     for(const alt of val){ let b = null, bp = 0; for(const t of alt){ const p = t.reduce((a, q) => a + (kvar[q] > 0 ? 1 + kvar[q] * .1 : 0), 0); if(p > bp){ bp = p; b = t; } } if(b) for(const q of b) if(kvar[q] > 0) kvar[q]--; } if(l.every((o) => kvar[o.t] <= 0)) return true; } return false; }
   // hur många av varje önskemål huset har nu
@@ -57,7 +58,7 @@ export class Firma {
   renDel(x = this.rum()){ const d = [...x.skrap.map((s) => s.t), ...x.remsor, ...x.nat, x.damm, x.damm, x.damm]; return d.reduce((a, b) => a + b, 0) / d.length; }
   koll(){ const x = this.rum(); if(x.fas === 0 && this.rensat(x)){ x.fas = 1; this.sand('fas', 1); if(!x.skador.length) this.fas2(); } }
   // ---------- steg 1: laga ----------
-  lagat(i){ const x = this.rum(), s = x.skador[i]; if(!s || s.k) return false; s.k = 1; this.rakna('laga'); if(x.skador.every((q) => q.k)) this.fas2(); return true; }
+  lagat(i){ const x = this.rum(), s = x.skador[i]; if(!s || s.k) return false; s.k = 1; this.S.lagade = (this.S.lagade || 0) + 1; this.rakna('laga'); if(x.skador.every((q) => q.k)) this.fas2(); return true; }
   fas2(){ this.rum().fas = 2; this.sand('fas', 2); }
   // ---------- steg 2: måla ----------
   fargPris(){ return this.gratis() ? 0 : Math.max(2, Math.round(B.HUS[this.S.hus.typ].mobel * B.FARGPRIS)); }
@@ -88,6 +89,7 @@ export class Firma {
   kopStil(s){ const [p, n] = B.STILAR[s]; if(this.S.stilar.includes(s)) return 'har'; if(this.niva() < n) return 'niva'; if(!this.dra(p)) return 'mynt'; this.S.stilar.push(s); this.sand('stil', s); return 'ok'; }
   kvastRadie(){ return (13 + this.S.verktyg.kvast * 3.2) * (this.S.agt.guldkvast ? 1 + B.KOP.guldkvast : 1); }
   sackRadie(){ return this.S.verktyg.sack * 11; }
+  skrapNar(){ return Math.floor(this.S.verktyg.skrapa / 2) * 12; }
   remsorPer(){ return 1 + Math.ceil(this.S.verktyg.skrapa / 2); }
   // hur mycket kortare reparationerna är: 0 = full längd, 1 = halva
   latt(){ return Math.min(1, this.S.verktyg.hammare * .1 + (this.S.agt.proffs ? .5 : 0)); }

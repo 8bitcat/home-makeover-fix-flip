@@ -1,0 +1,4 @@
+// Lägger in nya översättningar och tar bort texter som inte finns längre. node tools/i18n-in.mjs <fil.json>
+// Filen: { "de": ["…", …], …, "en": ["English", …] } där raderna står i samma ordning som i "en".
+import fs from 'fs'; import { pathToFileURL } from 'url'; const N = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')), T = JSON.parse(fs.readFileSync('tools/texter.json', 'utf8'));
+for(const f of fs.readdirSync('spel/js/i18n')){ const l = f.slice(0, 2), p = `spel/js/i18n/${f}`, m = { ...(await import(pathToFileURL(p).href)).default }; if(N[l]?.length !== N.en.length) throw new Error(`${l}: ${N[l]?.length} av ${N.en.length}`); N.en.forEach((k, i) => { m[k] = N[l][i]; }); const ut = {}; for(const k in T) if(m[k] != null) ut[k] = m[k]; fs.writeFileSync(p, 'export default ' + JSON.stringify(ut, null, 1) + ';\n'); }
